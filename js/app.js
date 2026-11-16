@@ -1,0 +1,620 @@
+/* =========================================================
+   Calendario de Adviento — interfaz
+   ========================================================= */
+
+import * as Logic from "./advent-logic.js";
+
+(function () {
+  "use strict";
+
+  const GIFTS = [
+    {
+      icon: "🕯️",
+      title: "La primera luz",
+      text: "Enciende una vela y deja que la cuenta atrás empiece con calma. Diciembre ya está aquí.",
+    },
+    {
+      icon: "☕",
+      title: "Chocolate a fuego lento",
+      text: "Prepara una taza de chocolate caliente con nata y una pizca de canela. El frío sabe mejor así.",
+    },
+    {
+      icon: "🎶",
+      title: "Tu banda sonora navideña",
+      text: "Haz una lista con las canciones que te devuelven a tu mejor Navidad. Ponla mientras cocinas o recoges.",
+    },
+    {
+      icon: "🍪",
+      title: "Galletas de mantequilla",
+      text: "Hornea galletas con forma de estrella y compártelas con quien esté cerca. Si sobra masa, mejor.",
+    },
+    {
+      icon: "✉️",
+      title: "Una carta a mano",
+      text: "Escribe unas líneas a alguien que echas de menos. No hace falta que sea largo; solo que sea sincero.",
+    },
+    {
+      icon: "🎬",
+      title: "Noche de cine",
+      text: "Elige una película navideña, apaga la luz y prepara mantas. Palomitas obligatorias.",
+    },
+    {
+      icon: "🧣",
+      title: "Un abrazo de lana",
+      text: "Busca tu bufanda favorita y sal a dar un paseo corto. Respira el aire frío y vuelve con las mejillas rosadas.",
+    },
+    {
+      icon: "🌟",
+      title: "La estrella del árbol",
+      text: "Haz una estrella de papel para el árbol o para la ventana. Que se vea desde lejos.",
+    },
+    {
+      icon: "📚",
+      title: "Un cuento junto al fuego",
+      text: "Rescata un cuento de Navidad y léelo en voz alta. Si no tienes chimenea, una manta y una lámpara bastan.",
+    },
+    {
+      icon: "🧸",
+      title: "Un detalle para alguien",
+      text: "Piensa en una persona a la que puedas alegrar el día con algo pequeño: una nota, un café o una llamada.",
+    },
+    {
+      icon: "🫖",
+      title: "Té de invierno",
+      text: "Prepara una infusión con canela, jengibre y un poco de miel. Deja que la casa huela a fiesta.",
+    },
+    {
+      icon: "🍊",
+      title: "Naranja con clavo",
+      text: "Haz una naranja aromática clavando clavos de olor. Es un adorno sencillo que huele a tradición.",
+    },
+    {
+      icon: "🎨",
+      title: "Dibuja tu Navidad",
+      text: "Saca papel y lápices y dibuja un recuerdo navideño. No importa el resultado; importa el ratito.",
+    },
+    {
+      icon: "🎁",
+      title: "Listo para envolver",
+      text: "Prepara el papel, las tijeras y los lazos. Envuelve un regalo con calma y esconde una nota dentro.",
+    },
+    {
+      icon: "🎧",
+      title: "Villancicos en bucle",
+      text: "Pon tus villancicos favoritos y cántalos sin vergüenza. La Navidad también se escucha.",
+    },
+    {
+      icon: "🥐",
+      title: "Desayuno de domingo",
+      text: "Haz un desayuno especial: tostadas, mermelada, fruta y algo caliente. Sin prisa.",
+    },
+    {
+      icon: "🌲",
+      title: "Luces en la calle",
+      text: "Sal a ver las luces del barrio. Busca el escaparate más bonito y haz una foto.",
+    },
+    {
+      icon: "🧤",
+      title: "Un gesto pequeño",
+      text: "Ayuda en algo que no te toque: sostén una puerta, dona lo que no uses o llama a alguien que esté solo.",
+    },
+    {
+      icon: "🍲",
+      title: "Mesa compartida",
+      text: "Cocina tu plato favorito y compártelo. La mejor receta siempre es la que se come acompañado.",
+    },
+    {
+      icon: "📸",
+      title: "Una foto para recordar",
+      text: "Reúne a los tuyos y haz una foto. Guarda también la que salga movida: esas suelen ser las mejores.",
+    },
+    {
+      icon: "🕊️",
+      title: "Un deseo de paz",
+      text: "Escribe un deseo para el mundo y otro para ti. Guárdalos en un lugar que vuelvas a encontrar.",
+    },
+    {
+      icon: "🎄",
+      title: "El árbol, a tu manera",
+      text: "Termina de decorar el árbol con algo que te represente. Una tradición nueva empieza con un pequeño gesto.",
+    },
+    {
+      icon: "✨",
+      title: "Noche de estrellas",
+      text: "Asómate a la ventana y busca una estrella. Pide un deseo en silencio y guárdalo hasta el año que viene.",
+    },
+    {
+      icon: "🎉",
+      title: "Feliz Navidad",
+      text: "Hoy no hay prisa: abraza, brinda y disfruta. Gracias por acompañar este calendario hasta el final.",
+    },
+  ];
+
+  const ICON_LOCK = `
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="4.75" y="10.25" width="14.5" height="9.75" rx="2.4"></rect>
+      <path d="M8.4 10.25V7.7a3.6 3.6 0 0 1 7.2 0v2.55"></path>
+      <circle cx="12" cy="15" r="1.15" fill="currentColor" stroke="none"></circle>
+      <path d="M12 16.15v1.5"></path>
+    </svg>
+  `;
+
+  const ICON_GIFT = `
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4.5 10.5h15v8.75a1.75 1.75 0 0 1-1.75 1.75h-11.5A1.75 1.75 0 0 1 4.5 19.25V10.5Z"></path>
+      <path d="M3.4 7.5h17.2v3H3.4z"></path>
+      <path d="M12 7.5v13.5"></path>
+      <path d="M12 7.5c-1.9 0-4.5-.4-4.5-2.35 0-1.25.95-2.15 2.15-2.15C11.4 3 12 5.7 12 7.5Z"></path>
+      <path d="M12 7.5c1.9 0 4.5-.4 4.5-2.35 0-1.25-.95-2.15-2.15-2.15C12.6 3 12 5.7 12 7.5Z"></path>
+    </svg>
+  `;
+
+  const monthShort = new Intl.DateTimeFormat("es-ES", {
+    day: "numeric",
+    month: "short",
+  });
+
+  const monthLong = new Intl.DateTimeFormat("es-ES", {
+    day: "numeric",
+    month: "long",
+  });
+
+  const els = {
+    seasonYear: document.getElementById("season-year"),
+    calendar: document.getElementById("calendar"),
+    calendarHint: document.getElementById("calendar-hint"),
+    seasonStatus: document.getElementById("season-status"),
+    progressBar: document.getElementById("progress-bar"),
+    nextGift: document.getElementById("next-gift"),
+    countdownTitle: document.getElementById("countdown-title"),
+    days: document.getElementById("countdown-days"),
+    hours: document.getElementById("countdown-hours"),
+    minutes: document.getElementById("countdown-minutes"),
+    seconds: document.getElementById("countdown-seconds"),
+    daysLabel: document.getElementById("countdown-days-label"),
+    hoursLabel: document.getElementById("countdown-hours-label"),
+    snow: document.getElementById("snow"),
+    giftDialog: document.getElementById("gift-dialog"),
+    giftDay: document.getElementById("gift-day"),
+    giftIcon: document.getElementById("gift-icon"),
+    giftTitle: document.getElementById("gift-title"),
+    giftText: document.getElementById("gift-text"),
+    giftClose: document.getElementById("gift-close"),
+    giftDone: document.getElementById("gift-done"),
+    giftConfetti: document.getElementById("gift-confetti"),
+  };
+
+  const state = {
+    openedYear: null,
+    opened: new Set(),
+    calendarKey: "",
+    hasRendered: false,
+    statusText: "",
+    hintText: "",
+    nextGiftText: "",
+    countdownTitleText: "",
+  };
+
+  function pad(value) {
+    return String(value).padStart(2, "0");
+  }
+
+  function storageKey(year) {
+    return `advent-opened-${year}`;
+  }
+
+  function readOpened(year) {
+    try {
+      const raw = window.localStorage.getItem(storageKey(year));
+      const days = JSON.parse(raw || "[]");
+
+      if (!Array.isArray(days)) {
+        return new Set();
+      }
+
+      return new Set(
+        days.filter(
+          (day) => Number.isInteger(day) && day >= 1 && day <= Logic.LAST_DAY,
+        ),
+      );
+    } catch {
+      return new Set();
+    }
+  }
+
+  function saveOpened() {
+    try {
+      const days = [...state.opened].sort((a, b) => a - b);
+      window.localStorage.setItem(
+        storageKey(state.openedYear),
+        JSON.stringify(days),
+      );
+    } catch {
+      // Si el navegador bloquea localStorage, el calendario sigue funcionando.
+    }
+  }
+
+  function syncOpened(now) {
+    const year = Logic.seasonYear(now);
+
+    if (state.openedYear !== year) {
+      state.openedYear = year;
+      state.opened = readOpened(year);
+      state.calendarKey = "";
+    }
+  }
+
+  function formatShortDate(date) {
+    return monthShort.format(date).replace(".", "");
+  }
+
+  function formatLongDate(date) {
+    return monthLong.format(date);
+  }
+
+  function setText(element, text, cacheKey) {
+    if (cacheKey && state[cacheKey] === text) {
+      return;
+    }
+
+    element.textContent = text;
+
+    if (cacheKey) {
+      state[cacheKey] = text;
+    }
+  }
+
+  function openGift(day) {
+    const now = new Date();
+
+    if (!Logic.isUnlocked(now, day)) {
+      return;
+    }
+
+    const gift = GIFTS[day - 1];
+
+    if (!gift) {
+      return;
+    }
+
+    const date = Logic.unlockDate(Logic.seasonYear(now), day);
+
+    els.giftDay.textContent = `Regalo ${pad(day)} · ${formatLongDate(date)}`;
+    els.giftIcon.textContent = gift.icon;
+    els.giftTitle.textContent = gift.title;
+    els.giftText.textContent = gift.text;
+
+    markOpened(day);
+    launchConfetti();
+
+    if (!els.giftDialog.open) {
+      els.giftDialog.showModal();
+      document.body.classList.add("modal-open");
+    }
+  }
+
+  function closeGift() {
+    if (els.giftDialog.open) {
+      els.giftDialog.close();
+    }
+  }
+
+  function markOpened(day) {
+    if (state.opened.has(day)) {
+      return;
+    }
+
+    state.opened.add(day);
+    saveOpened();
+    paintOpenedCard(day);
+  }
+
+  function paintOpenedCard(day) {
+    const button = els.calendar.querySelector(`.door[data-day="${day}"]`);
+
+    if (!button) {
+      return;
+    }
+
+    const gift = GIFTS[day - 1];
+    const emblem = button.querySelector(".door__emblem");
+    const action = button.querySelector(".door__action");
+
+    button.classList.remove("door--available");
+    button.classList.add("door--opened");
+    button.setAttribute(
+      "aria-label",
+      `Regalo ${day}, ya abierto. Ábrelo de nuevo.`,
+    );
+
+    if (emblem) {
+      emblem.innerHTML = `<span class="door__emoji">${gift.icon}</span>`;
+    }
+
+    if (action) {
+      action.textContent = "Abierto";
+    }
+  }
+
+  function doorMarkup(day, isUnlocked, isOpened, isToday) {
+    const gift = GIFTS[day - 1];
+    const date = Logic.unlockDate(state.openedYear, day);
+
+    let emblem = ICON_LOCK;
+    let action = "Bloqueado";
+
+    if (isOpened) {
+      emblem = `<span class="door__emoji">${gift.icon}</span>`;
+      action = "Abierto";
+    } else if (isUnlocked) {
+      emblem = ICON_GIFT;
+      action = isToday ? "Abrir hoy" : "Abrir";
+    }
+
+    const classes = ["door"];
+
+    if (isOpened) {
+      classes.push("door--opened");
+    } else if (isUnlocked) {
+      classes.push("door--available");
+    } else {
+      classes.push("door--locked");
+    }
+
+    if (isToday) {
+      classes.push("door--today");
+    }
+
+    let ariaLabel;
+
+    if (!isUnlocked) {
+      ariaLabel = `Regalo ${day}, bloqueado. Se abrirá el ${formatLongDate(date)}.`;
+    } else if (isOpened) {
+      ariaLabel = `Regalo ${day}, ya abierto. Ábrelo de nuevo.`;
+    } else {
+      ariaLabel = `Abrir el regalo del ${formatLongDate(date)}.`;
+    }
+
+    return `
+      <button
+        type="button"
+        class="${classes.join(" ")}"
+        data-day="${day}"
+        aria-label="${ariaLabel}"
+        ${isUnlocked ? "" : "disabled"}
+      >
+        <span class="door__frame" aria-hidden="true"></span>
+        ${isToday ? '<span class="door__today">Hoy</span>' : ""}
+        <span class="door__number">${pad(day)}</span>
+        <span class="door__emblem" aria-hidden="true">${emblem}</span>
+        <span class="door__date">${formatShortDate(date)}</span>
+        <span class="door__action">${action}</span>
+      </button>
+    `;
+  }
+
+  function buildCalendar(now) {
+    const year = Logic.seasonYear(now);
+    const unlockedDay = Logic.availableDay(now);
+    const key = `${year}:${unlockedDay}:${now.getMonth()}:${now.getDate()}`;
+
+    if (state.calendarKey === key) {
+      return;
+    }
+
+    state.calendarKey = key;
+
+    const fragment = document.createDocumentFragment();
+    const isDecember = now.getMonth() === Logic.DECEMBER;
+    const today = isDecember ? now.getDate() : -1;
+
+    for (let day = 1; day <= Logic.LAST_DAY; day += 1) {
+      const wrapper = document.createElement("div");
+      const isUnlocked = now >= Logic.unlockDate(year, day);
+      const isOpened = isUnlocked && state.opened.has(day);
+      const isToday = day === today;
+
+      wrapper.innerHTML = doorMarkup(day, isUnlocked, isOpened, isToday);
+      const button = wrapper.firstElementChild;
+
+      button.style.setProperty("--i", String(day - 1));
+      fragment.appendChild(button);
+    }
+
+    els.calendar.replaceChildren(fragment);
+
+    if (!state.hasRendered) {
+      state.hasRendered = true;
+      els.calendar.classList.add("calendar--entering");
+
+      window.setTimeout(() => {
+        els.calendar.classList.remove("calendar--entering");
+      }, 1600);
+    }
+  }
+
+  function updateSeasonCopy(now) {
+    const phase = Logic.phase(now);
+    const available = Logic.availableDay(now);
+    let status;
+    let hint;
+
+    if (phase === "before") {
+      const days = Logic.daysUntilStart(now);
+      status =
+        days <= 1
+          ? "Diciembre empieza mañana."
+          : `Diciembre empieza en ${days} días.`;
+      hint = "Las puertas se abren a medianoche, una cada día.";
+    } else if (phase === "active") {
+      status = `Día ${available} de 24 · ${available} ${
+        available === 1 ? "regalo disponible" : "regalos disponibles"
+      }.`;
+
+      if (available === Logic.LAST_DAY) {
+        hint = "Todas las puertas están abiertas. ¡Feliz Navidad!";
+      } else {
+        hint = `Quedan ${Logic.LAST_DAY - available} puertas por abrir.`;
+      }
+    } else {
+      status = "Temporada completada · 24 de 24 regalos disponibles.";
+      hint = "La temporada está completa. Nos vemos el próximo diciembre.";
+    }
+
+    setText(els.seasonStatus, status, "statusText");
+    setText(els.calendarHint, hint, "hintText");
+  }
+
+  function updateCountdown(now) {
+    const target = Logic.nextGift(now);
+    const remaining = Logic.timeUntil(target.date, now);
+
+    els.days.textContent = pad(remaining.days);
+    els.hours.textContent = pad(remaining.hours);
+    els.minutes.textContent = pad(remaining.minutes);
+    els.seconds.textContent = pad(remaining.seconds);
+    els.daysLabel.textContent = remaining.days === 1 ? "día" : "días";
+    els.hoursLabel.textContent = remaining.hours === 1 ? "hora" : "horas";
+
+    const countdownTitle = target.nextSeason
+      ? "La próxima temporada llega en"
+      : "El siguiente regalo se abre en";
+
+    const nextGiftText = target.nextSeason
+      ? `Nueva temporada · 1 de diciembre de ${target.year}`
+      : `Regalo ${pad(target.day)} · ${formatLongDate(target.date)}`;
+
+    setText(els.countdownTitle, countdownTitle, "countdownTitleText");
+    setText(els.nextGift, nextGiftText, "nextGiftText");
+
+    els.progressBar.style.width = `${Logic.seasonProgress(now).toFixed(2)}%`;
+  }
+
+  function tick() {
+    const now = new Date();
+
+    syncOpened(now);
+    els.seasonYear.textContent = String(Logic.seasonYear(now));
+
+    buildCalendar(now);
+    updateSeasonCopy(now);
+    updateCountdown(now);
+  }
+
+  function launchConfetti() {
+    els.giftConfetti.replaceChildren();
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
+
+    const colors = [
+      "#98635a",
+      "#bd8478",
+      "#c5a18b",
+      "#dcb49c",
+      "#e8c4b6",
+      "#6b5348",
+      "#f4dccd",
+      "#fff7f0",
+    ];
+
+    for (let index = 0; index < 28; index += 1) {
+      const piece = document.createElement("i");
+      const width = 4 + Math.random() * 6;
+      const height = 7 + Math.random() * 8;
+
+      piece.className = "confetti";
+      piece.style.setProperty("--left", `${5 + Math.random() * 90}%`);
+      piece.style.setProperty("--width", `${width}px`);
+      piece.style.setProperty("--height", `${height}px`);
+      piece.style.setProperty("--radius", Math.random() > 0.65 ? "50%" : "1px");
+      piece.style.setProperty(
+        "--color",
+        colors[Math.floor(Math.random() * colors.length)],
+      );
+      piece.style.setProperty("--duration", `${1.7 + Math.random() * 1.4}s`);
+      piece.style.setProperty("--delay", `${Math.random() * 0.32}s`);
+      piece.style.setProperty("--drift", `${-70 + Math.random() * 140}px`);
+      piece.style.setProperty("--rotation", `${240 + Math.random() * 540}deg`);
+
+      els.giftConfetti.appendChild(piece);
+    }
+  }
+
+  function createSnow() {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
+
+    const count = window.innerWidth < 620 ? 22 : 38;
+    const tints = ["255, 247, 240", "244, 220, 205", "240, 241, 238"];
+    const fragment = document.createDocumentFragment();
+
+    for (let index = 0; index < count; index += 1) {
+      const flake = document.createElement("span");
+      const size = 1.5 + Math.random() * 3;
+
+      flake.className = "snow__flake";
+      flake.style.setProperty("--x", `${Math.random() * 100}%`);
+      flake.style.setProperty("--size", `${size}px`);
+      flake.style.setProperty("--opacity", `${0.18 + Math.random() * 0.48}`);
+      flake.style.setProperty("--duration", `${12 + Math.random() * 17}s`);
+      flake.style.setProperty("--delay", `${-Math.random() * 26}s`);
+      flake.style.setProperty("--drift", `${-50 + Math.random() * 100}px`);
+      flake.style.setProperty(
+        "--flake",
+        `rgba(${tints[Math.floor(Math.random() * tints.length)]}, 0.9)`,
+      );
+
+      fragment.appendChild(flake);
+    }
+
+    els.snow.replaceChildren(fragment);
+  }
+
+  els.calendar.addEventListener("click", (event) => {
+    const button = event.target.closest(".door");
+
+    if (!button || button.disabled) {
+      return;
+    }
+
+    openGift(Number(button.dataset.day));
+  });
+
+  els.giftClose.addEventListener("click", closeGift);
+  els.giftDone.addEventListener("click", closeGift);
+
+  els.giftDialog.addEventListener("click", (event) => {
+    if (event.target === els.giftDialog) {
+      closeGift();
+    }
+  });
+
+  els.giftDialog.addEventListener("close", () => {
+    document.body.classList.remove("modal-open");
+    els.giftConfetti.replaceChildren();
+  });
+
+  window.addEventListener("storage", (event) => {
+    if (!event.key || !event.key.startsWith("advent-opened-")) {
+      return;
+    }
+
+    const now = new Date();
+    state.opened = readOpened(Logic.seasonYear(now));
+    state.calendarKey = "";
+    tick();
+  });
+
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) {
+      tick();
+    }
+  });
+
+  createSnow();
+  tick();
+  window.setInterval(tick, 1000);
+})();
