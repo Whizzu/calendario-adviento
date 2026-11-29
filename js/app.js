@@ -139,7 +139,7 @@ import * as Logic from "./advent-logic.js";
               </div>
               <div>
                 <dt>De</dt>
-                <dd>Inge</dd>
+                <dd>Ramón</dd>
               </div>
               <div>
                 <dt>Caduca</dt>
