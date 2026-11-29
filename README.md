@@ -10,6 +10,8 @@ Una web interactiva con 24 sorpresas de adviento. Cada puerta permanece bloquead
 - Los regalos abiertos se guardan en `localStorage`, por lo que se recuerdan al recargar.
 - Diseño responsive, animaciones suaves, nieve y confeti.
 - Accesible con teclado, etiquetas `aria` y soporte para `prefers-reduced-motion`.
+- El regalo 1 es una carta personal con diseño de papel, cinta y sello.
+- El regalo 3 incluye **LabLira 8-Bit**, un juego de lógica bioquímica jugable dentro del modal.
 - Lógica de fechas separada y cubierta por tests.
 
 ## Puesta en marcha
@@ -54,7 +56,7 @@ Además, cada respuesta incluye cabeceras de seguridad:
 |---|---|---|
 | `Content-Security-Policy` | solo recursos propios, fuentes de Google | evita inyectar scripts o estilos externos |
 | `X-Content-Type-Options` | `nosniff` | impide adivinar tipos MIME |
-| `X-Frame-Options` / `frame-ancestors` | `DENY` | impide embeber la página |
+| `X-Frame-Options` / `frame-ancestors` | `SAMEORIGIN` / `'self'` | impide embeber la página desde otros sitios, pero permite el juego del día 3 en un iframe propio |
 | `Referrer-Policy` | `no-referrer` | no filtra la URL a terceros |
 | `Permissions-Policy` | cámara, micro, ubicación, pago y USB bloqueados | limita APIs sensibles |
 | `Cross-Origin-Opener-Policy` | `same-origin` | aísla la página de otras ventanas |
@@ -110,6 +112,13 @@ calendario-adviento/
 ├─ certs/                   # Certificados locales (no se versionan)
 ├─ assets/
 │  └─ favicon.svg
+├─ public/
+│  └─ games/
+│     └─ lablira/            # LabLira 8-Bit (HTML/CSS/JS, sin dependencias)
+│        ├─ index.html
+│        ├─ style.css
+│        ├─ game.js
+│        └─ README.md
 ├─ vite.config.js           # HTTPS y cabeceras de seguridad
 └─ package.json
 ```
@@ -127,6 +136,14 @@ Edita el array `GIFTS` al principio de `js/app.js`. Cada regalo tiene:
   text: "Prepara una taza de chocolate caliente..."
 }
 ```
+
+Campos opcionales:
+
+- `dayLabel`: sustituye el rótulo `Regalo NN · fecha` (usado por la carta del día 1).
+- `html`: contenido HTML propio; se muestra en vez del texto por defecto.
+- `game: true`: abre el modal en modo juego, con más espacio y sin la cinta decorativa.
+
+Para añadir otro juego, copia sus archivos en `public/games/<nombre>/` y usa un iframe con `src="games/<nombre>/index.html"` en el campo `html`. Las cabeceras permiten marcos del mismo origen.
 
 ### Cambiar los colores
 

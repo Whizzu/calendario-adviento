@@ -11,6 +11,7 @@ import * as Logic from "./advent-logic.js";
     {
       icon: "💌",
       title: "Una carta para ti",
+      dayLabel: "Carta 01 · 1 de diciembre",
       text: "Una carta escrita para ti. Léela despacio.",
       html: `
         <article class="letter" aria-label="Carta de Inge para Ale">
@@ -85,9 +86,25 @@ import * as Logic from "./advent-logic.js";
       text: "Prepara una taza de chocolate caliente con nata y una pizca de canela. El frío sabe mejor así.",
     },
     {
-      icon: "🎶",
-      title: "Tu banda sonora navideña",
-      text: "Haz una lista con las canciones que te devuelven a tu mejor Navidad. Ponla mientras cocinas o recoges.",
+      icon: "🧪",
+      title: "LabLira 8-Bit · El protocolo perdido",
+      text: "16 pruebas de lógica bioquímica. Sin reflejos, con guardado automático.",
+      game: true,
+      html: `
+        <div class="game-embed">
+          <div class="game-embed__bar">
+            <span class="game-embed__dot" aria-hidden="true"></span>
+            <span>LabLira 8-Bit</span>
+            <span class="game-embed__hint">16 pruebas · guardado automático</span>
+          </div>
+          <iframe
+            class="game-embed__frame"
+            src="games/lablira/index.html"
+            title="LabLira 8-Bit: El protocolo perdido"
+            loading="lazy"
+          ></iframe>
+        </div>
+      `,
     },
     {
       icon: "🍪",
@@ -346,13 +363,18 @@ import * as Logic from "./advent-logic.js";
 
     const date = Logic.unlockDate(Logic.seasonYear(now), day);
 
-    els.giftDay.textContent = gift.html ? "Carta 01 · 1 de diciembre" : `Regalo ${pad(day)} · ${formatLongDate(date)}`;
+    els.giftDay.textContent =
+      gift.dayLabel || `Regalo ${pad(day)} · ${formatLongDate(date)}`;
     els.giftIcon.textContent = gift.icon;
     els.giftTitle.textContent = gift.title;
     els.giftText.textContent = gift.text;
 
     const card = els.giftDialog.querySelector(".gift-dialog__card");
-    card.classList.toggle("gift-dialog__card--letter", Boolean(gift.html));
+    const isGame = Boolean(gift.game);
+
+    card.classList.toggle("gift-dialog__card--letter", Boolean(gift.html) && !isGame);
+    card.classList.toggle("gift-dialog__card--game", isGame);
+    els.giftDialog.classList.toggle("gift-dialog--game", isGame);
     els.giftHtml.innerHTML = gift.html || "";
 
     markOpened(day);

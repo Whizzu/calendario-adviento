@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1024">
+  <title>LabLira 8-Bit — El protocolo perdido</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="crt" aria-hidden="true"></div>
+
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <div id="brandSprite" class="brand-sprite" aria-hidden="true"></div>
+        <div>
+          <h1>LAB<span>LIRA</span> <em>8-BIT</em></h1>
+          <p class="tagline">El protocolo perdido · laboratorio retro</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <span class="badge">💾 GUARDA AUTOMÁTICO</span>
+        <button id="muteBtn" class="icon-btn" type="button" aria-label="Silenciar sonido">🔊</button>
+      </div>
+    </header>
+
+    <!-- PANTALLA DE TÍTULO -->
+    <section id="screen-title" class="screen active" aria-labelledby="title-heading">
+      <div class="title-art">
+        <div class="lab-window" aria-hidden="true">
+          <div class="window-glow"></div>
+          <div id="titleScientist" class="lab-scientist"></div>
+          <div id="titleFlask" class="lab-flask"></div>
+          <div class="bubble b1"></div><div class="bubble b2"></div>
+          <div class="bubble b3"></div><div class="bubble b4"></div>
+          <div class="shelf shelf-a"></div>
+          <div class="shelf shelf-b"></div>
+          <div class="tube tube-a"></div><div class="tube tube-b"></div><div class="tube tube-c"></div>
+          <div class="floor"></div>
+        </div>
+      </div>
+
+      <div class="title-copy">
+        <p class="eyebrow">UNA AVENTURA DE LÓGICA BIOQUÍMICA</p>
+        <h2 id="title-heading">EL PROTOCOLO<br><span>PERDIDO</span></h2>
+        <p class="lead">La doctora Lira tiene hasta el amanecer para reconstruir un protocolo de purificación. Sin plataformas, sin reflejos: solo cabeza, pipeta y mucho café.</p>
+        <p class="meta">★ 16 pruebas · 5 áreas · 15–45 min · 100 % con clic</p>
+        <div class="menu-buttons">
+          <button id="startBtn" class="btn btn-primary btn-big" type="button">▶ NUEVA PARTIDA</button>
+          <button id="continueBtn" class="btn btn-big" type="button" hidden>↻ CONTINUAR</button>
+          <button id="helpBtn" class="btn btn-big" type="button">? CÓMO JUGAR</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- HISTORIA -->
+    <section id="screen-story" class="screen" aria-labelledby="story-heading">
+      <div class="panel story-panel">
+        <p class="eyebrow">ENTRADA 03:14 · REGISTRO DEL LABORATORIO</p>
+        <h2 id="story-heading" class="panel-title">UNA NOCHE... INTERESANTE</h2>
+        <div class="story-text">
+          <p>La doctora Lira diseñó una enzima termoestable capaz de detectar contaminantes en el agua. Esta madrugada, al abrir el incubador, encontró el caos:</p>
+          <ul>
+            <li>las etiquetas de enzimas y sustratos están mezcladas,</li>
+            <li>las ecuaciones del protocolo han perdido coeficientes,</li>
+            <li>el control de pH y temperatura se ha desajustado,</li>
+            <li>el orden de las rutas metabólicas está revuelto,</li>
+            <li>y el armario de purificación parece un rompecabezas.</li>
+          </ul>
+          <p>«Respira —se dice Lira mientras se ajusta las gafas—. La bioquímica no corre. Se piensa. Vamos paso a paso.»</p>
+          <p>Ayúdala a restaurar las cinco estaciones antes de que llegue el equipo de auditoría al amanecer.</p>
+        </div>
+        <div class="row-buttons">
+          <button class="btn back-title" type="button">◀ VOLVER</button>
+          <button id="enterLabBtn" class="btn btn-primary" type="button">ENTRAR AL LABORATORIO ▶</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- JUEGO -->
+    <section id="screen-game" class="screen" aria-labelledby="puzzle-title">
+      <div class="hud">
+        <div class="hud-left">
+          <span id="chapterBadge" class="chapter-badge">ESTACIÓN 1/5</span>
+          <span id="chapterName" class="chapter-name">ETIQUETAS</span>
+        </div>
+        <div class="progress-wrap" aria-label="Progreso de la partida">
+          <div id="progressBar" class="progress-bar"></div>
+        </div>
+        <div class="hud-right">
+          <span id="counter" class="hud-stat">01/16</span>
+          <span id="timer" class="hud-stat">00:00</span>
+          <button id="menuBtn" class="icon-btn" type="button" aria-label="Volver al título">⌂</button>
+        </div>
+      </div>
+
+      <div class="lab-scene">
+        <div id="sceneScientist" class="scene-scientist" aria-hidden="true"></div>
+        <div class="scene-terminal">
+          <span class="term-label">TERMINAL DE LIRA</span>
+          <p id="sceneLine">«Bienvenida al laboratorio. Empieza por las etiquetas.»</p>
+        </div>
+        <div id="sceneFlask" class="scene-flask" aria-hidden="true"></div>
+      </div>
+
+      <div class="puzzle-card">
+        <div class="card-head">
+          <div>
+            <p id="puzzleKicker" class="eyebrow">PRUEBA 1</p>
+            <h2 id="puzzle-title" class="panel-title">Etiquetas mezcladas</h2>
+          </div>
+          <span id="typeBadge" class="type-badge">EMPAREJAR</span>
+        </div>
+        <p id="puzzleBrief" class="puzzle-brief"></p>
+        <div id="puzzleBody" class="puzzle-body"></div>
+        <div id="hintBox" class="hint-box" hidden></div>
+        <div id="feedback" class="feedback" role="status" aria-live="polite" hidden></div>
+        <div class="action-row">
+          <button id="hintBtn" class="btn" type="button">💡 PISTA</button>
+          <button id="checkBtn" class="btn btn-primary" type="button">✓ COMPROBAR</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- AYUDA -->
+    <section id="screen-help" class="screen" aria-labelledby="help-heading">
+      <div class="panel">
+        <h2 id="help-heading" class="panel-title">CÓMO JUGAR</h2>
+        <div class="help-grid">
+          <div class="help-item"><span class="help-num">01</span><div><h3>EMPAREJAR</h3><p>Haz clic en una enzima y después en su sustrato. Las parejas correctas se fijan solas.</p></div></div>
+          <div class="help-item"><span class="help-num">02</span><div><h3>BALANCEAR</h3><p>Usa <strong>−</strong> y <strong>+</strong> para ajustar coeficientes. La tabla de átomos te dice si cada elemento coincide a ambos lados.</p></div></div>
+          <div class="help-item"><span class="help-num">03</span><div><h3>CONDICIONES</h3><p>Arrastra los controles de pH y temperatura (o usa las flechas del teclado) hasta dejar la proteína estable.</p></div></div>
+          <div class="help-item"><span class="help-num">04</span><div><h3>ORDENAR</h3><p>Haz clic en los pasos en el orden correcto. Puedes devolver un paso o moverlo con ▲ ▼.</p></div></div>
+          <div class="help-item"><span class="help-num">05</span><div><h3>PURIFICAR</h3><p>Lee las pistas del escenario y elige el método. Cada respuesta muestra por qué.</p></div></div>
+        </div>
+        <p class="help-note">No hay vidas, temporizador de reacción ni penalizaciones. Equivocarse es parte del método científico: cada error explica algo. Hay una pista disponible en cada prueba.</p>
+        <div class="row-buttons">
+          <button class="btn back-title" type="button">◀ VOLVER</button>
+          <button id="resetBtn" class="btn btn-warn" type="button">↺ BORRAR GUARDADO</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL -->
+    <section id="screen-end" class="screen" aria-labelledby="end-heading">
+      <div class="panel end-panel">
+        <div id="endSprite" class="end-sprite" aria-hidden="true"></div>
+        <p class="eyebrow">INFORME FINAL · 06:00 A. M.</p>
+        <h2 id="end-heading" class="panel-title end-title">¡PROTOCOLO RESTAURADO!</h2>
+        <p class="end-story">El auditor abre la puerta justo cuando Lira sella la última muestra. La enzima termoestable brinda en su tubo como un pequeño sol verde.</p>
+        <p class="end-quote">«La ciencia no es una carrera —dice, pinchando la etiqueta final—. Es saber por qué estás poniendo cada gota.»</p>
+        <div id="endStats" class="end-stats"></div>
+        <p id="endRank" class="end-rank"></p>
+        <div class="row-buttons">
+          <button id="backTitleEndBtn" class="btn btn-primary" type="button">▶ VOLVER AL TÍTULO</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>HECHO CON CARIÑO PARA QUIEN ENTIENDE QUE DETRÁS DE CADA REACCIÓN HAY UNA HISTORIA <span>♥</span></p>
+    </footer>
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>

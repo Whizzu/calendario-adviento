@@ -1634,3 +1634,106 @@ a {
     font-size: 1.1rem;
   }
 }
+
+/* =========================================================
+   Regalo 03 · LabLira 8-Bit
+   ========================================================= */
+
+.gift-dialog--game {
+  width: min(940px, calc(100vw - 32px));
+}
+
+.gift-dialog__card--game {
+  padding: 2.2rem 2rem 1.7rem;
+  text-align: left;
+}
+
+.gift-dialog__card--game .gift-dialog__seal,
+.gift-dialog__card--game .gift-dialog__text {
+  display: none;
+}
+
+.gift-dialog__card--game .gift-dialog__day {
+  margin-bottom: 0.4rem;
+  text-align: center;
+}
+
+.gift-dialog__card--game h2 {
+  max-width: none;
+  margin: 0 auto 1.2rem;
+  color: #3a2721;
+  font-size: clamp(1.7rem, 4vw, 2.2rem);
+  text-align: center;
+}
+
+.gift-dialog__card--game .gift-dialog__footer {
+  margin-top: 1.2rem;
+  text-align: center;
+}
+
+.game-embed {
+  position: relative;
+  z-index: 4;
+  overflow: hidden;
+  border: 1px solid rgba(20, 25, 50, 0.35);
+  border-radius: 12px;
+  background: #0b1024;
+  box-shadow: 0 18px 40px rgba(56, 33, 26, 0.3);
+}
+
+.game-embed__bar {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.6rem 0.9rem;
+  border-bottom: 1px solid rgba(127, 227, 212, 0.2);
+  color: #c8d8f7;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.game-embed__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #7fe3d4;
+  box-shadow: 0 0 10px #7fe3d4;
+}
+
+.game-embed__hint {
+  margin-left: auto;
+  color: #8fb8d8;
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+}
+
+.game-embed__frame {
+  display: block;
+  width: 100%;
+  height: min(68vh, 680px);
+  min-height: 420px;
+  border: 0;
+  background: #0b1024;
+}
+
+@media (max-width: 620px) {
+  .gift-dialog__card--game {
+    padding: 2.3rem 0.9rem 1.4rem;
+  }
+
+  .game-embed {
+    border-radius: 8px;
+  }
+
+  .game-embed__frame {
+    height: 66vh;
+    min-height: 360px;
+  }
+
+  .game-embed__hint {
+    display: none;
+  }
+}
