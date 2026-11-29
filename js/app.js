@@ -9,9 +9,75 @@ import * as Logic from "./advent-logic.js";
 
   const GIFTS = [
     {
-      icon: "🕯️",
-      title: "La primera luz",
-      text: "Enciende una vela y deja que la cuenta atrás empiece con calma. Diciembre ya está aquí.",
+      icon: "💌",
+      title: "Una carta para ti",
+      text: "Una carta escrita para ti. Léela despacio.",
+      html: `
+        <article class="letter" aria-label="Carta de Inge para Ale">
+          <div class="letter__paper">
+            <span class="letter__tape" aria-hidden="true"></span>
+
+            <p class="letter__salutation">Holiii Ale:</p>
+
+            <p class="letter__paragraph">
+              Ingeeeeee, si estás leyendo esto, significa que ya empezó diciembre
+              y que por fin puedo enseñarte algo en lo que llevo trabajando un rato.
+            </p>
+
+            <p class="letter__paragraph">
+              Quise hacer este calendario porque, gracias a ti, este año ha sido
+              genial y un poco loco; quería hacer algo diferente a lo típico, y
+              también un poco porque me mandaste un video y me dijiste que lo
+              querías. En lugar de darte un solo regalo al final, preferí
+              dividirlo en 24 pedacitos para que cada día tengas una excusa para
+              entrar aquí un rato.
+            </p>
+
+            <p class="letter__paragraph letter__paragraph--call">
+              <span aria-hidden="true">✦</span>
+              Una cosa más por añadir: tienes que abrir los regalos estando en
+              llamada conmigo.
+            </p>
+
+            <h3 class="letter__heading"><span>¿Cómo funciona esto?</span></h3>
+
+            <p class="letter__paragraph letter__paragraph--warn">
+              Cada día se va a desbloquear una casilla nueva (sin hacer trampa
+              intentando adelantar la fecha de tu teléfono o compu, que te
+              conozco, tramposilla).
+            </p>
+
+            <p class="letter__paragraph">
+              Vas a encontrar de todo un poco: desde cartas, fotos y música,
+              hasta minijuegos que programé desde cero y algunos cupones que vas
+              a poder cobrarme en la vida real.
+            </p>
+
+            <p class="letter__paragraph">
+              No hay prisa: tómate tu tiempo para ver cada día, guarda lo que te
+              guste y, si algún juego te gana, veré qué puedo hacer.
+            </p>
+
+            <p class="letter__paragraph">
+              Ojalá lo disfrutes tanto abriéndolo como yo disfrutando armarlo (y
+              peleándome con el código para que quedara bien).
+            </p>
+
+            <p class="letter__paragraph letter__paragraph--tomorrow">
+              Nos vemos mañana en el Día 2.
+            </p>
+
+            <div class="letter__signoff">
+              <p>Con mucho cariño,</p>
+              <p class="letter__signature">
+                Tu inolvidable Inge Ramón Zúñiga <span aria-hidden="true">♥</span>
+              </p>
+            </div>
+
+            <span class="letter__wax" aria-hidden="true">♥</span>
+          </div>
+        </article>
+      `,
     },
     {
       icon: "☕",
@@ -179,6 +245,7 @@ import * as Logic from "./advent-logic.js";
     giftIcon: document.getElementById("gift-icon"),
     giftTitle: document.getElementById("gift-title"),
     giftText: document.getElementById("gift-text"),
+    giftHtml: document.getElementById("gift-html"),
     giftClose: document.getElementById("gift-close"),
     giftDone: document.getElementById("gift-done"),
     giftConfetti: document.getElementById("gift-confetti"),
@@ -279,10 +346,14 @@ import * as Logic from "./advent-logic.js";
 
     const date = Logic.unlockDate(Logic.seasonYear(now), day);
 
-    els.giftDay.textContent = `Regalo ${pad(day)} · ${formatLongDate(date)}`;
+    els.giftDay.textContent = gift.html ? "Carta 01 · 1 de diciembre" : `Regalo ${pad(day)} · ${formatLongDate(date)}`;
     els.giftIcon.textContent = gift.icon;
     els.giftTitle.textContent = gift.title;
     els.giftText.textContent = gift.text;
+
+    const card = els.giftDialog.querySelector(".gift-dialog__card");
+    card.classList.toggle("gift-dialog__card--letter", Boolean(gift.html));
+    els.giftHtml.innerHTML = gift.html || "";
 
     markOpened(day);
     launchConfetti();
