@@ -12,6 +12,7 @@ Una web interactiva con 24 sorpresas de adviento. Cada puerta permanece bloquead
 - Accesible con teclado, etiquetas `aria` y soporte para `prefers-reduced-motion`.
 - El regalo 1 es una carta personal con diseño de papel, cinta y sello.
 - El regalo 3 incluye **LabLira 8-Bit**, un juego de lógica bioquímica jugable dentro del modal.
+- El regalo 4 es un cupón personal para canjear una prenda en Lefties.
 - Lógica de fechas separada y cubierta por tests.
 
 ## Puesta en marcha
@@ -142,6 +143,7 @@ Campos opcionales:
 - `dayLabel`: sustituye el rótulo `Regalo NN · fecha` (usado por la carta del día 1).
 - `html`: contenido HTML propio; se muestra en vez del texto por defecto.
 - `game: true`: abre el modal en modo juego, con más espacio y sin la cinta decorativa.
+- `coupon: true`: da al HTML forma de cupón, con la nueva variante visual del día 4.
 
 Para añadir otro juego, copia sus archivos en `public/games/<nombre>/` y usa un iframe con `src="games/<nombre>/index.html"` en el campo `html`. Las cabeceras permiten marcos del mismo origen.
 

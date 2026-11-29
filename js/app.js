@@ -107,9 +107,53 @@ import * as Logic from "./advent-logic.js";
       `,
     },
     {
-      icon: "🍪",
-      title: "Galletas de mantequilla",
-      text: "Hornea galletas con forma de estrella y compártelas con quien esté cerca. Si sobra masa, mejor.",
+      icon: "🎟️",
+      title: "Vale para una prenda en Lefties",
+      dayLabel: "Cupón 04 · 4 de diciembre",
+      text: "Elige la prenda que te apetezca y dime cuál es. Este vale es solo para ti.",
+      coupon: true,
+      html: `
+        <article class="coupon" aria-labelledby="coupon-title">
+          <div class="coupon__stub" aria-hidden="true">
+            <span class="coupon__stub-text">CUPÓN · DÍA 04</span>
+            <span class="coupon__stub-heart">♥</span>
+          </div>
+
+          <div class="coupon__main">
+            <p class="coupon__eyebrow">Un regalo para cobrar en la vida real</p>
+            <p class="coupon__brand">lefties</p>
+
+            <h3 class="coupon__headline" id="coupon-title">
+              Una prenda <span>a elegir</span>
+            </h3>
+
+            <p class="coupon__description">
+              Entra, mira con calma y elige la que te haga sonreír. Tú decides
+              talla, color y modelo; yo me encargo del resto.
+            </p>
+
+            <dl class="coupon__terms">
+              <div>
+                <dt>Para</dt>
+                <dd>Ale</dd>
+              </div>
+              <div>
+                <dt>De</dt>
+                <dd>Inge</dd>
+              </div>
+              <div>
+                <dt>Caduca</dt>
+                <dd>Nunca</dd>
+              </div>
+            </dl>
+
+            <p class="coupon__code">ALE · LEFTIES · 04</p>
+            <p class="coupon__note">Válido para una (1) prenda. Preséntame este cupón y es tuyo.</p>
+          </div>
+
+          <span class="coupon__stamp" aria-hidden="true">¡canjéalo!</span>
+        </article>
+      `,
     },
     {
       icon: "✉️",
@@ -371,9 +415,14 @@ import * as Logic from "./advent-logic.js";
 
     const card = els.giftDialog.querySelector(".gift-dialog__card");
     const isGame = Boolean(gift.game);
+    const isCoupon = Boolean(gift.coupon);
 
-    card.classList.toggle("gift-dialog__card--letter", Boolean(gift.html) && !isGame);
+    card.classList.toggle(
+      "gift-dialog__card--letter",
+      Boolean(gift.html) && !isGame && !isCoupon,
+    );
     card.classList.toggle("gift-dialog__card--game", isGame);
+    card.classList.toggle("gift-dialog__card--coupon", isCoupon);
     els.giftDialog.classList.toggle("gift-dialog--game", isGame);
     els.giftHtml.innerHTML = gift.html || "";
 
