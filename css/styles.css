@@ -2104,36 +2104,6 @@ body::before {
   margin: 1.8rem 0 0;
 }
 
-.hero__scene {
-  position: relative;
-  width: 100%;
-  max-width: 280px;
-  justify-self: center;
-  filter: drop-shadow(0 24px 36px rgba(6, 16, 14, 0.5));
-}
-
-.hero__scene svg {
-  display: block;
-  width: 100%;
-  height: auto;
-  overflow: visible;
-}
-
-.hero__turtle {
-  transform-origin: 50% 90%;
-  animation: turtle-bob 5.5s ease-in-out infinite;
-}
-
-@keyframes turtle-bob {
-  0%,
-  100% {
-    transform: translateY(0) rotate(0);
-  }
-  50% {
-    transform: translateY(-5px) rotate(-1deg);
-  }
-}
-
 /* Cuenta atrás --------------------------------------------------- */
 
 .countdown-panel {
@@ -2487,13 +2457,6 @@ body::before {
     margin-right: auto;
     margin-left: auto;
   }
-
-  .hero__scene {
-    grid-column: 1;
-    grid-row: auto;
-    width: min(250px, 62vw);
-    margin: 1.6rem auto 0;
-  }
 }
 
 @media (max-width: 620px) {
@@ -2515,8 +2478,112 @@ body::before {
   }
 }
 
-@media (max-width: 460px) {
-  .hero__scene {
-    width: min(210px, 66vw);
+/* =========================================================
+   Tortugas marinas animadas de fondo
+   ========================================================= */
+
+.hero {
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  text-align: center;
+}
+
+.hero__copy {
+  width: min(760px, 100%);
+}
+
+.hero__meta {
+  justify-content: center;
+}
+
+.hero__lead,
+.hero__divider {
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.sea-turtles {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.sea-turtle {
+  position: absolute;
+  top: var(--y);
+  left: -28vw;
+  width: var(--size);
+  opacity: var(--opacity);
+  animation: sea-swim var(--duration) linear var(--delay) infinite;
+  filter: drop-shadow(0 10px 14px rgba(5, 20, 18, 0.4));
+  will-change: transform;
+}
+
+.sea-turtle--reverse {
+  left: auto;
+  right: -28vw;
+  animation-name: sea-swim-reverse;
+}
+
+.sea-turtle svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  animation: sea-bob var(--bob) ease-in-out var(--delay) infinite alternate;
+}
+
+.sea-turtle__flipper {
+  transform-box: fill-box;
+  transform-origin: 78% 22%;
+  animation: sea-paddle var(--paddle) ease-in-out infinite alternate;
+}
+
+.sea-turtle__flipper--back {
+  transform-origin: 18% 24%;
+  animation-delay: -0.7s;
+}
+
+@keyframes sea-swim {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(150vw, 0, 0);
+  }
+}
+
+@keyframes sea-swim-reverse {
+  from {
+    transform: translate3d(0, 0, 0) scaleX(-1);
+  }
+  to {
+    transform: translate3d(-150vw, 0, 0) scaleX(-1);
+  }
+}
+
+@keyframes sea-bob {
+  from {
+    transform: translateY(-5px) rotate(-2deg);
+  }
+  to {
+    transform: translateY(5px) rotate(2deg);
+  }
+}
+
+@keyframes sea-paddle {
+  from {
+    transform: rotate(-18deg);
+  }
+  to {
+    transform: rotate(18deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sea-turtles {
+    display: none;
   }
 }

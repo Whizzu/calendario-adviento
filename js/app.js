@@ -289,6 +289,28 @@ import * as Logic from "./advent-logic.js";
     </svg>
   `;
 
+  const SEA_TURTLE_SVG = `
+    <svg viewBox="0 0 140 70" role="presentation">
+      <path d="M30 34 18 29l12 11z" style="fill: var(--skin)" />
+      <path d="M44 43q-13 10-24 16 15 3 28-9z" class="sea-turtle__flipper sea-turtle__flipper--back" style="fill: var(--skin)" />
+      <path d="M74 45q13 12 27 18-2-14-14-25z" class="sea-turtle__flipper" style="fill: var(--skin)" />
+      <ellipse cx="68" cy="34" rx="39" ry="19" style="fill: var(--shell); stroke: var(--shell-line); stroke-width: 2" />
+      <g fill="none" style="stroke: var(--shell-line); stroke-width: 1.4; opacity: 0.7">
+        <path d="m68 17 13 8v16l-13 8-13-8V25z" />
+        <path d="m38 24 12 7v12L38 50 26 43V31z" />
+        <path d="m98 24 12 7v12l-12 7-12-7V31z" />
+        <path d="M55 33h26M26 35h12M98 35h12" />
+      </g>
+      <path d="M100 33q8-5 14-4 9 1 11 9" style="fill: var(--skin)" />
+      <ellipse cx="121" cy="33" rx="12.5" ry="9.5" style="fill: var(--skin)" />
+      <circle cx="125" cy="30" r="2.4" fill="#241a17" />
+      <circle cx="125.8" cy="29.3" r="0.8" fill="#fff7f0" />
+      <path d="M127 39q4 2 6-1" fill="none" stroke="#7a4d43" stroke-width="1.4" stroke-linecap="round" />
+      <circle cx="133" cy="25" r="1.6" style="fill: var(--shell-line); opacity: 0.7" />
+      <circle cx="137" cy="21" r="1" style="fill: var(--shell-line); opacity: 0.5" />
+    </svg>
+  `;
+
   const monthShort = new Intl.DateTimeFormat("es-ES", {
     day: "numeric",
     month: "short",
@@ -314,6 +336,7 @@ import * as Logic from "./advent-logic.js";
     daysLabel: document.getElementById("countdown-days-label"),
     hoursLabel: document.getElementById("countdown-hours-label"),
     snow: document.getElementById("snow"),
+    seaTurtles: document.getElementById("sea-turtles"),
     giftDialog: document.getElementById("gift-dialog"),
     giftDay: document.getElementById("gift-day"),
     giftIcon: document.getElementById("gift-icon"),
@@ -745,6 +768,42 @@ import * as Logic from "./advent-logic.js";
     els.snow.replaceChildren(fragment);
   }
 
+  function createSeaTurtles() {
+    if (!els.seaTurtles) {
+      return;
+    }
+
+    const count = window.innerWidth < 620 ? 4 : 7;
+    const shells = ["#2f574c", "#173a34", "#6b5348", "#98635a", "#3f6f63"];
+    const skins = ["#86a58e", "#9fd8c5", "#bd8478", "#c5a18b"];
+    const lanes = [12, 34, 58, 78, 22, 68, 46];
+    const fragment = document.createDocumentFragment();
+
+    for (let index = 0; index < count; index += 1) {
+      const turtle = document.createElement("span");
+      const reverse = index % 2 === 1;
+
+      turtle.className = `sea-turtle${reverse ? " sea-turtle--reverse" : ""}`;
+      turtle.style.setProperty("--y", `${lanes[index % lanes.length] + Math.random() * 5}%`);
+      turtle.style.setProperty("--size", `${72 + Math.random() * 86}px`);
+      turtle.style.setProperty("--opacity", `${0.14 + Math.random() * 0.18}`);
+      turtle.style.setProperty("--duration", `${38 + Math.random() * 34}s`);
+      turtle.style.setProperty("--delay", `${-Math.random() * 70}s`);
+      turtle.style.setProperty("--bob", `${2.6 + Math.random() * 2}s`);
+      turtle.style.setProperty("--paddle", `${1.1 + Math.random() * 0.9}s`);
+      turtle.style.setProperty("--shell", shells[index % shells.length]);
+      turtle.style.setProperty(
+        "--shell-line",
+        index % 3 === 0 ? "#9fd8c5" : "#f3dfb8",
+      );
+      turtle.style.setProperty("--skin", skins[index % skins.length]);
+      turtle.innerHTML = SEA_TURTLE_SVG;
+      fragment.appendChild(turtle);
+    }
+
+    els.seaTurtles.replaceChildren(fragment);
+  }
+
   els.calendar.addEventListener("click", (event) => {
     const button = event.target.closest(".door");
 
@@ -786,6 +845,7 @@ import * as Logic from "./advent-logic.js";
     }
   });
 
+  createSeaTurtles();
   createSnow();
   tick();
   window.setInterval(tick, 1000);
