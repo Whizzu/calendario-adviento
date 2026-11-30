@@ -14,6 +14,17 @@ Una web interactiva con 24 sorpresas de adviento. Cada puerta permanece bloquead
 - El regalo 3 incluye **LabLira 8-Bit**, un juego de lógica bioquímica jugable dentro del modal.
 - El regalo 4 es un cupón personal para canjear una prenda en Lefties.
 - Lógica de fechas separada y cubierta por tests.
+- Diseño «El laboratorio de invierno de la tortuga»: guirnalda navideña, retícula molecular, burbujas de reactivo y una tortuga alquimista dibujada en SVG.
+
+## Diseño
+
+La estética mezcla tres ideas sin usar imágenes externas:
+
+- **Navidad:** verde pino, dorado, guirnalda de luces, copos y una tortuga con gorro de Papá Noel.
+- **Química:** retícula de enlaces en el fondo, matraz en la cuenta atrás, marcos hexagonales en las puertas y burbujas en la barra de progreso.
+- **Tortugas:** la mascota del encabezado sostiene un matraz, y las puertas bloqueadas muestran una tortuga con un candado en el caparazón.
+
+Todo se dibuja con HTML, CSS y SVG en línea, así que sigue sin haber dependencias de imágenes ni recursos externos.
 
 ## Puesta en marcha
 
@@ -163,6 +174,8 @@ La paleta está tomada de una fotografía: el cacao del cabello, la avellana de 
 ```
 
 Las puertas disponibles usan un degradado de marfil a piel, el día actual se ilumina en tono rubor y la cinta superior del regalo recorre toda la paleta. Los últimos cinco puntos del pie muestran esos mismos tonos.
+
+El rediseño añade `--pine`, `--gold`, `--gold-soft`, `--mint` y `--mint-glow` para el laboratorio de invierno; se suman a la paleta original sin sustituirla.
 
 ### Cambiar las reglas de desbloqueo
 

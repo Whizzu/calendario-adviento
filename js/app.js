@@ -276,6 +276,19 @@ import * as Logic from "./advent-logic.js";
     </svg>
   `;
 
+  const ICON_TURTLE = `
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3.8 16.5c0-5 3.7-8.2 8.2-8.2s8.2 3.2 8.2 8.2"></path>
+      <path d="M5.5 16.5h13"></path>
+      <path d="m8.4 12.2 2 2-2 2M15.6 12.2l-2 2 2 2"></path>
+      <circle cx="19.7" cy="13.6" r="2.6"></circle>
+      <path d="M20.8 13.1h.01"></path>
+      <rect x="10.3" y="15.1" width="3.4" height="3" rx="0.8"></rect>
+      <path d="M11 15.1v-.8a1 1 0 0 1 2 0v.8"></path>
+      <path d="m6.5 18-2 2M17.5 18l2 2"></path>
+    </svg>
+  `;
+
   const monthShort = new Intl.DateTimeFormat("es-ES", {
     day: "numeric",
     month: "short",
@@ -482,7 +495,7 @@ import * as Logic from "./advent-logic.js";
     const gift = GIFTS[day - 1];
     const date = Logic.unlockDate(state.openedYear, day);
 
-    let emblem = ICON_LOCK;
+    let emblem = ICON_TURTLE;
     let action = "Bloqueado";
 
     if (isOpened) {
@@ -659,6 +672,9 @@ import * as Logic from "./advent-logic.js";
       "#6b5348",
       "#f4dccd",
       "#fff7f0",
+      "#e2c08b",
+      "#9fd8c5",
+      "#2f574c",
     ];
 
     for (let index = 0; index < 28; index += 1) {
@@ -690,14 +706,28 @@ import * as Logic from "./advent-logic.js";
     }
 
     const count = window.innerWidth < 620 ? 22 : 38;
-    const tints = ["255, 247, 240", "244, 220, 205", "240, 241, 238"];
+    const tints = [
+      "255, 247, 240",
+      "244, 220, 205",
+      "240, 241, 238",
+      "159, 216, 197",
+      "226, 192, 139",
+    ];
     const fragment = document.createDocumentFragment();
 
     for (let index = 0; index < count; index += 1) {
       const flake = document.createElement("span");
       const size = 1.5 + Math.random() * 3;
 
-      flake.className = "snow__flake";
+      if (index % 4 === 0) {
+        flake.className = "snow__flake snow__flake--bubble";
+      } else if (index % 5 === 0) {
+        flake.className = "snow__flake snow__flake--star";
+        flake.textContent = "✦";
+      } else {
+        flake.className = "snow__flake";
+      }
+
       flake.style.setProperty("--x", `${Math.random() * 100}%`);
       flake.style.setProperty("--size", `${size}px`);
       flake.style.setProperty("--opacity", `${0.18 + Math.random() * 0.48}`);
