@@ -257,37 +257,50 @@ import * as Logic from "./advent-logic.js";
     },
   ];
 
-  const ICON_LOCK = `
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-      <rect x="4.75" y="10.25" width="14.5" height="9.75" rx="2.4"></rect>
-      <path d="M8.4 10.25V7.7a3.6 3.6 0 0 1 7.2 0v2.55"></path>
-      <circle cx="12" cy="15" r="1.15" fill="currentColor" stroke="none"></circle>
-      <path d="M12 16.15v1.5"></path>
-    </svg>
-  `;
+  const GIFT_PALETTES = [
+    ["#98635a", "#bd8478", "#f3dfb8"],
+    ["#2f574c", "#3f6f63", "#e2c08b"],
+    ["#e2c08b", "#f3dfb8", "#98635a"],
+    ["#9fd8c5", "#c7e9dc", "#173a34"],
+    ["#6b5348", "#8a6d5e", "#dcb49c"],
+    ["#bd8478", "#dcb49c", "#fff7f0"],
+    ["#3f6f63", "#2f574c", "#7fe3d4"],
+    ["#dcb49c", "#f4dccd", "#6b5348"],
+  ];
 
-  const ICON_GIFT = `
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M4.5 10.5h15v8.75a1.75 1.75 0 0 1-1.75 1.75h-11.5A1.75 1.75 0 0 1 4.5 19.25V10.5Z"></path>
-      <path d="M3.4 7.5h17.2v3H3.4z"></path>
-      <path d="M12 7.5v13.5"></path>
-      <path d="M12 7.5c-1.9 0-4.5-.4-4.5-2.35 0-1.25.95-2.15 2.15-2.15C11.4 3 12 5.7 12 7.5Z"></path>
-      <path d="M12 7.5c1.9 0 4.5-.4 4.5-2.35 0-1.25-.95-2.15-2.15-2.15C12.6 3 12 5.7 12 7.5Z"></path>
-    </svg>
-  `;
+  const GIFT_SIZES = [0.82, 1.18, 0.94, 1.1, 0.88, 1.22, 1, 0.9, 1.14, 0.86, 1.06, 0.96];
+  const GIFT_TILTS = [-7, 6, 0, -5, 8, 3, -3, 5, -8, 2, 7, -2];
 
-  const ICON_TURTLE = `
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M3.8 16.5c0-5 3.7-8.2 8.2-8.2s8.2 3.2 8.2 8.2"></path>
-      <path d="M5.5 16.5h13"></path>
-      <path d="m8.4 12.2 2 2-2 2M15.6 12.2l-2 2 2 2"></path>
-      <circle cx="19.7" cy="13.6" r="2.6"></circle>
-      <path d="M20.8 13.1h.01"></path>
-      <rect x="10.3" y="15.1" width="3.4" height="3" rx="0.8"></rect>
-      <path d="M11 15.1v-.8a1 1 0 0 1 2 0v.8"></path>
-      <path d="m6.5 18-2 2M17.5 18l2 2"></path>
-    </svg>
-  `;
+  function giftBoxMarkup(day, state) {
+    const [wrap, lid, ribbon] = GIFT_PALETTES[(day - 1) % GIFT_PALETTES.length];
+    const scale = GIFT_SIZES[(day - 1) % GIFT_SIZES.length];
+    const tilt = GIFT_TILTS[(day - 1) % GIFT_TILTS.length];
+    const check =
+      state === "opened"
+        ? '<path d="m16 26 3 3 6-7" fill="none" stroke="#fff7f0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path>'
+        : "";
+
+    return `
+      <span
+        class="door__emblem"
+        aria-hidden="true"
+        style="--wrap: ${wrap}; --lid: ${lid}; --ribbon: ${ribbon}; --gift-scale: ${scale}; --gift-tilt: ${tilt}deg"
+      >
+        <svg class="gift-box${state === "opened" ? " gift-box--opened" : ""}" viewBox="0 0 40 40" role="presentation">
+          <rect x="7" y="17" width="26" height="17" rx="2.5" style="fill: var(--wrap)"></rect>
+          <path d="M7 20.5h26" style="stroke: rgba(0, 0, 0, 0.14); stroke-width: 1"></path>
+          <rect x="5" y="12.5" width="30" height="6.5" rx="2" style="fill: var(--lid)"></rect>
+          <rect x="17.5" y="12.5" width="5" height="21.5" style="fill: var(--ribbon)"></rect>
+          <rect x="5" y="16" width="30" height="3.2" style="fill: var(--ribbon); opacity: 0.82"></rect>
+          <path d="M20 12.5c-6.5-.4-10-3.6-8.6-7 1.3-3.1 6.3-.8 8.6 7Z" style="fill: var(--ribbon)"></path>
+          <path d="M20 12.5c6.5-.4 10-3.6 8.6-7-1.3-3.1-6.3-.8-8.6 7Z" style="fill: var(--ribbon)"></path>
+          <circle cx="20" cy="12.5" r="2.6" style="fill: var(--ribbon)"></circle>
+          <path d="M9.5 8.5h6" style="stroke: rgba(255, 255, 255, 0.55); stroke-width: 1.3; stroke-linecap: round"></path>
+          ${check}
+        </svg>
+      </span>
+    `;
+  }
 
   const SEA_TURTLE_SVG = `
     <svg viewBox="0 0 140 70" role="presentation">
@@ -494,7 +507,6 @@ import * as Logic from "./advent-logic.js";
       return;
     }
 
-    const gift = GIFTS[day - 1];
     const emblem = button.querySelector(".door__emblem");
     const action = button.querySelector(".door__action");
 
@@ -506,7 +518,7 @@ import * as Logic from "./advent-logic.js";
     );
 
     if (emblem) {
-      emblem.innerHTML = `<span class="door__emoji">${gift.icon}</span>`;
+      emblem.outerHTML = giftBoxMarkup(day, "opened");
     }
 
     if (action) {
@@ -515,17 +527,16 @@ import * as Logic from "./advent-logic.js";
   }
 
   function doorMarkup(day, isUnlocked, isOpened, isToday) {
-    const gift = GIFTS[day - 1];
     const date = Logic.unlockDate(state.openedYear, day);
 
-    let emblem = ICON_TURTLE;
+    let giftState = "locked";
     let action = "Bloqueado";
 
     if (isOpened) {
-      emblem = `<span class="door__emoji">${gift.icon}</span>`;
+      giftState = "opened";
       action = "Abierto";
     } else if (isUnlocked) {
-      emblem = ICON_GIFT;
+      giftState = "available";
       action = isToday ? "Abrir hoy" : "Abrir";
     }
 
@@ -564,7 +575,7 @@ import * as Logic from "./advent-logic.js";
         <span class="door__frame" aria-hidden="true"></span>
         ${isToday ? '<span class="door__today">Hoy</span>' : ""}
         <span class="door__number">${pad(day)}</span>
-        <span class="door__emblem" aria-hidden="true">${emblem}</span>
+        ${giftBoxMarkup(day, giftState)}
         <span class="door__date">${formatShortDate(date)}</span>
         <span class="door__action">${action}</span>
       </button>

@@ -2587,3 +2587,32 @@ body::before {
     display: none;
   }
 }
+
+/* =========================================================
+   Regalos envueltos: un paquete distinto por día
+   ========================================================= */
+
+.door__emblem .gift-box {
+  width: calc(2.4rem * var(--gift-scale, 1));
+  height: calc(2.4rem * var(--gift-scale, 1));
+  transform: rotate(var(--gift-tilt, 0deg));
+  filter: drop-shadow(0 5px 6px rgba(18, 12, 10, 0.3));
+  transition:
+    transform 220ms ease,
+    filter 220ms ease;
+}
+
+.door--available:hover .gift-box {
+  transform: rotate(0deg) scale(1.08);
+  filter: drop-shadow(0 8px 10px rgba(18, 12, 10, 0.42));
+}
+
+.door--opened .gift-box {
+  opacity: 0.82;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .door__emblem .gift-box {
+    transition: none;
+  }
+}

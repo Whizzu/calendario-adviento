@@ -22,7 +22,8 @@ La estética mezcla tres ideas sin usar imágenes externas:
 
 - **Navidad:** verde pino, dorado, guirnalda de luces, copos y tortugas marinas que cruzan la pantalla.
 - **Química:** retícula de enlaces en el fondo, matraz en la cuenta atrás, marcos hexagonales en las puertas y burbujas en la barra de progreso.
-- **Tortugas:** varias tortugas marinas dibujadas en SVG nadan en bucle por el fondo, con las aletas en movimiento y distintos tonos de caparazón; las puertas bloqueadas muestran una tortuga con un candado.
+- **Tortugas:** varias tortugas marinas dibujadas en SVG nadan en bucle por el fondo, con las aletas en movimiento y distintos tonos de caparazón.
+- **Regalos:** cada puerta muestra un paquete envuelto diferente: ocho combinaciones de papel y lazo, doce tamaños y una leve inclinación que cambia con el día. Los abiertos llevan una marca de verificación.
 
 Todo se dibuja con HTML, CSS y SVG en línea, así que sigue sin haber dependencias de imágenes ni recursos externos.
 
