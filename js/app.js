@@ -14,6 +14,124 @@ import * as Logic from "./advent-logic.js";
   const ALBUM_SURPRISE = { color: "jeje", number: 0 };
   const ALBUM_TILTS = [-2.5, 1.5, -1, 2.5, -1.5, 0.5, 2, -2, 1, -1.5, 2, -0.5, 1.5, -2];
 
+  const INTRO_LETTER_HTML = `
+    <article class="letter letter--intro" aria-label="Carta de Inge para Ale">
+      <div class="letter__paper">
+        <span class="letter__tape" aria-hidden="true"></span>
+
+        <p class="letter__salutation">Holiii Ale:</p>
+
+        <p class="letter__paragraph">
+          Ingeeeeee, si estás leyendo esto, significa que ya empezó diciembre
+          y que por fin puedo enseñarte algo en lo que llevo trabajando un rato.
+        </p>
+
+        <p class="letter__paragraph">
+          Quise hacer este calendario porque, gracias a ti, este año ha sido
+          genial y un poco loco; quería hacer algo diferente a lo típico, y
+          también un poco porque me mandaste un video y me dijiste que lo
+          querías. En lugar de darte un solo regalo al final, preferí
+          dividirlo en 24 pedacitos para que cada día tengas una excusa para
+          entrar aquí un rato.
+        </p>
+
+        <p class="letter__paragraph letter__paragraph--call">
+          <span aria-hidden="true">✦</span>
+          Una cosa más por añadir: tienes que abrir los regalos estando en
+          llamada conmigo.
+        </p>
+
+        <h3 class="letter__heading"><span>¿Cómo funciona esto?</span></h3>
+
+        <p class="letter__paragraph letter__paragraph--warn">
+          Cada día se va a desbloquear una casilla nueva (sin hacer trampa
+          intentando adelantar la fecha de tu teléfono o compu, que te
+          conozco, tramposilla).
+        </p>
+
+        <p class="letter__paragraph">
+          Vas a encontrar de todo un poco: desde cartas, fotos y música,
+          hasta minijuegos que programé desde cero y algunos cupones que vas
+          a poder cobrarme en la vida real.
+        </p>
+
+        <p class="letter__paragraph">
+          No hay prisa: tómate tu tiempo para ver cada día, guarda lo que te
+          guste y, si algún juego te gana, veré qué puedo hacer.
+        </p>
+
+        <p class="letter__paragraph">
+          Ojalá lo disfrutes tanto abriéndolo como yo disfrutando armarlo (y
+          peleándome con el código para que quedara bien).
+        </p>
+
+        <p class="letter__paragraph letter__paragraph--tomorrow">
+          Nos vemos mañana en el Día 2.
+        </p>
+
+        <div class="letter__signoff">
+          <p>Con mucho cariño,</p>
+          <p class="letter__signature">
+            Tu inolvidable Inge Ramón Zúñiga <span aria-hidden="true">♥</span>
+          </p>
+        </div>
+
+        <span class="letter__wax" aria-hidden="true">♥</span>
+      </div>
+    </article>
+  `;
+
+  const GIFT_ONE_HTML = `
+    <article class="letter letter--gift-one" aria-label="Carta de Inge para Ale">
+      <div class="letter__paper">
+        <span class="letter__tape" aria-hidden="true"></span>
+
+        <p class="letter__salutation">Querida Ale:</p>
+
+        <p class="letter__paragraph">
+          No sé si alguna vez te he dicho con las palabras suficientes lo mucho
+          que significaste para mí cuando más lo necesitaba, pero quiero que este
+          pequeño detalle sea una manera de recordártelo. Llegaste a mi vida en un
+          momento en el que, sin darme cuenta quizá, necesitaba mucho más de lo que
+          imaginaba, y tu compañía, tu cariño y simplemente el hecho de estar ahí
+          hicieron una diferencia que nunca voy a olvidar.
+        </p>
+
+        <p class="letter__paragraph">
+          Quiero que sepas que eres una persona muy importante en mi vida, de esas
+          que no se encuentran todos los días y que, aunque pase el tiempo, dejan
+          algo bonito en uno. Me alegra muchísimo que nuestros caminos se hayan
+          vuelto a cruzar, porque reencontrarte ha sido algo que genuinamente
+          valoro y agradezco.
+        </p>
+
+        <p class="letter__paragraph">
+          Este calendario de adviento no representa solamente un año de habernos
+          conocido de nuevo, sino también todo el cariño que te tengo, repartido
+          en 24 pequeños pedacitos. Cada día será una pequeña manera de recordarte
+          lo especial que eres para mí, de agradecerte por lo que has sido y de
+          regalarte un poquito de la alegría que tú, de alguna forma, también me
+          has regalado.
+        </p>
+
+        <p class="letter__paragraph">
+          Espero que cada pedacito te haga sonreír, que te recuerde lo mucho que
+          vales y que, al abrir cada día, puedas sentir aunque sea un poquito del
+          cariño con el que preparé todo esto.
+        </p>
+
+        <div class="letter__signoff">
+          <p>Con mucho cariño,</p>
+          <p class="letter__signature">
+            Tu inolvidable Inge Ramón Zúñiga <span aria-hidden="true">♥</span>
+          </p>
+        </div>
+
+        <span class="letter__wax" aria-hidden="true">♥</span>
+      </div>
+    </article>
+  `;
+
   let albumOrder = ALBUM_PHOTOS.slice();
 
   function albumPhotoSrc(photo) {
@@ -126,72 +244,7 @@ import * as Logic from "./advent-logic.js";
       title: "Una carta para ti",
       dayLabel: "Carta 01 · 1 de diciembre",
       text: "Una carta escrita para ti. Léela despacio.",
-      html: `
-        <article class="letter" aria-label="Carta de Inge para Ale">
-          <div class="letter__paper">
-            <span class="letter__tape" aria-hidden="true"></span>
-
-            <p class="letter__salutation">Holiii Ale:</p>
-
-            <p class="letter__paragraph">
-              Ingeeeeee, si estás leyendo esto, significa que ya empezó diciembre
-              y que por fin puedo enseñarte algo en lo que llevo trabajando un rato.
-            </p>
-
-            <p class="letter__paragraph">
-              Quise hacer este calendario porque, gracias a ti, este año ha sido
-              genial y un poco loco; quería hacer algo diferente a lo típico, y
-              también un poco porque me mandaste un video y me dijiste que lo
-              querías. En lugar de darte un solo regalo al final, preferí
-              dividirlo en 24 pedacitos para que cada día tengas una excusa para
-              entrar aquí un rato.
-            </p>
-
-            <p class="letter__paragraph letter__paragraph--call">
-              <span aria-hidden="true">✦</span>
-              Una cosa más por añadir: tienes que abrir los regalos estando en
-              llamada conmigo.
-            </p>
-
-            <h3 class="letter__heading"><span>¿Cómo funciona esto?</span></h3>
-
-            <p class="letter__paragraph letter__paragraph--warn">
-              Cada día se va a desbloquear una casilla nueva (sin hacer trampa
-              intentando adelantar la fecha de tu teléfono o compu, que te
-              conozco, tramposilla).
-            </p>
-
-            <p class="letter__paragraph">
-              Vas a encontrar de todo un poco: desde cartas, fotos y música,
-              hasta minijuegos que programé desde cero y algunos cupones que vas
-              a poder cobrarme en la vida real.
-            </p>
-
-            <p class="letter__paragraph">
-              No hay prisa: tómate tu tiempo para ver cada día, guarda lo que te
-              guste y, si algún juego te gana, veré qué puedo hacer.
-            </p>
-
-            <p class="letter__paragraph">
-              Ojalá lo disfrutes tanto abriéndolo como yo disfrutando armarlo (y
-              peleándome con el código para que quedara bien).
-            </p>
-
-            <p class="letter__paragraph letter__paragraph--tomorrow">
-              Nos vemos mañana en el Día 2.
-            </p>
-
-            <div class="letter__signoff">
-              <p>Con mucho cariño,</p>
-              <p class="letter__signature">
-                Tu inolvidable Inge Ramón Zúñiga <span aria-hidden="true">♥</span>
-              </p>
-            </div>
-
-            <span class="letter__wax" aria-hidden="true">♥</span>
-          </div>
-        </article>
-      `,
+      html: GIFT_ONE_HTML,
     },
     {
       icon: "🎨",
@@ -451,6 +504,10 @@ import * as Logic from "./advent-logic.js";
   });
 
   const els = {
+    page: document.querySelector(".page"),
+    introScreen: document.getElementById("intro-screen"),
+    introLetter: document.getElementById("intro-letter"),
+    introContinue: document.getElementById("intro-continue"),
     seasonYear: document.getElementById("season-year"),
     calendar: document.getElementById("calendar"),
     calendarHint: document.getElementById("calendar-hint"),
@@ -480,6 +537,8 @@ import * as Logic from "./advent-logic.js";
   const state = {
     openedYear: null,
     opened: new Set(),
+    introRead: false,
+    introVisible: null,
     calendarKey: "",
     hasRendered: false,
     statusText: "",
@@ -527,12 +586,67 @@ import * as Logic from "./advent-logic.js";
     }
   }
 
+  function introKey(year) {
+    return `advent-intro-read-${year}`;
+  }
+
+  function readIntro(year) {
+    try {
+      return window.localStorage.getItem(introKey(year)) === "1";
+    } catch {
+      return false;
+    }
+  }
+
+  function updateIntroGate() {
+    const shouldShow = !state.introRead;
+
+    if (state.introVisible === shouldShow) {
+      return;
+    }
+
+    state.introVisible = shouldShow;
+    els.introScreen.hidden = !shouldShow;
+    els.introScreen.setAttribute("aria-hidden", String(!shouldShow));
+    document.body.classList.toggle("intro-locked", shouldShow);
+
+    if (els.page) {
+      els.page.inert = shouldShow;
+    }
+    els.giftDialog.inert = shouldShow;
+
+    if (shouldShow && els.introContinue) {
+      window.requestAnimationFrame(() => els.introContinue.focus());
+    }
+  }
+
+  function markIntroRead() {
+    state.introRead = true;
+
+    try {
+      window.localStorage.setItem(introKey(state.openedYear), "1");
+    } catch {
+      // Sin localStorage la carta se marca solo durante esta visita.
+    }
+
+    updateIntroGate();
+    tick();
+
+    const firstDoor = els.calendar.querySelector(".door:not([disabled])");
+
+    if (firstDoor) {
+      firstDoor.focus();
+    }
+  }
+
   function syncOpened(now) {
     const year = Logic.seasonYear(now);
 
     if (state.openedYear !== year) {
       state.openedYear = year;
       state.opened = readOpened(year);
+      state.introRead = readIntro(year);
+      state.introVisible = null;
       state.calendarKey = "";
     }
   }
@@ -559,6 +673,11 @@ import * as Logic from "./advent-logic.js";
 
   function openGift(day) {
     const now = new Date();
+
+    if (!state.introRead) {
+      updateIntroGate();
+      return;
+    }
 
     if (!Logic.isUnlocked(now, day)) {
       return;
@@ -802,6 +921,7 @@ import * as Logic from "./advent-logic.js";
     const now = new Date();
 
     syncOpened(now);
+    updateIntroGate();
     els.seasonYear.textContent = String(Logic.seasonYear(now));
 
     buildCalendar(now);
@@ -1116,6 +1236,8 @@ import * as Logic from "./advent-logic.js";
     openGift(Number(button.dataset.day));
   });
 
+  els.introContinue.addEventListener("click", markIntroRead);
+
   els.giftClose.addEventListener("click", closeGift);
   els.giftDone.addEventListener("click", closeGift);
 
@@ -1139,14 +1261,24 @@ import * as Logic from "./advent-logic.js";
   });
 
   window.addEventListener("storage", (event) => {
-    if (!event.key || !event.key.startsWith("advent-opened-")) {
+    if (!event.key) {
       return;
     }
 
     const now = new Date();
-    state.opened = readOpened(Logic.seasonYear(now));
-    state.calendarKey = "";
-    tick();
+
+    if (event.key.startsWith("advent-opened-")) {
+      state.opened = readOpened(Logic.seasonYear(now));
+      state.calendarKey = "";
+      tick();
+      return;
+    }
+
+    if (event.key.startsWith("advent-intro-read-")) {
+      state.introRead = readIntro(Logic.seasonYear(now));
+      state.introVisible = null;
+      tick();
+    }
   });
 
   document.addEventListener("visibilitychange", () => {
@@ -1155,6 +1287,7 @@ import * as Logic from "./advent-logic.js";
     }
   });
 
+  els.introLetter.innerHTML = INTRO_LETTER_HTML;
   createSeaTurtles();
   createSnow();
   tick();

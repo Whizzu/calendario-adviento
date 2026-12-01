@@ -22,6 +22,38 @@
   <body>
     <a class="skip-link" href="#calendario">Ir al calendario</a>
 
+    <section
+      class="intro-screen"
+      id="intro-screen"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="intro-title"
+      hidden
+    >
+      <div class="intro-screen__glow" aria-hidden="true"></div>
+      <div class="intro-screen__card">
+        <p class="intro-screen__eyebrow">
+          <span aria-hidden="true">✦</span> Antes de empezar
+          <span aria-hidden="true">✦</span>
+        </p>
+        <h1 class="intro-screen__title" id="intro-title">Una carta para ti</h1>
+        <p class="intro-screen__lead">
+          Este mensaje abre el calendario. Léelo despacio y después entra a
+          descubrir los 24 regalos.
+        </p>
+
+        <div class="intro-screen__letter" id="intro-letter"></div>
+
+        <button class="button intro-screen__button" id="intro-continue" type="button">
+          Ya leí el mensaje · abrir el calendario
+          <span aria-hidden="true">→</span>
+        </button>
+        <p class="intro-screen__footnote">
+          Hasta entonces, las puertas permanecen cerradas.
+        </p>
+      </div>
+    </section>
+
     <div class="page">
       <div class="aurora" aria-hidden="true">
         <span class="aurora__glow aurora__glow--blush"></span>

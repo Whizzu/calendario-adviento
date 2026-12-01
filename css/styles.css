@@ -3145,3 +3145,247 @@ body::before {
     border-width: 4px;
   }
 }
+
+/* Pantalla de inicio: la carta que desbloquea las puertas --------- */
+
+body.intro-locked {
+  overflow: hidden;
+}
+
+.intro-screen[hidden] {
+  display: none;
+}
+
+.intro-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+  overflow-y: auto;
+  background:
+    radial-gradient(circle at 12% 12%, rgba(232, 196, 182, 0.28), transparent 32rem),
+    radial-gradient(circle at 88% 84%, rgba(152, 99, 90, 0.32), transparent 34rem),
+    linear-gradient(155deg, #2b1e1a 0%, #160f0d 65%, #0f0a08 100%);
+  backdrop-filter: blur(10px);
+  overscroll-behavior: contain;
+}
+
+.intro-screen:not([hidden]) {
+  animation: intro-in 420ms ease both;
+}
+
+.intro-screen__glow {
+  position: fixed;
+  inset: -20%;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 22% 18%, rgba(244, 220, 205, 0.14), transparent 18rem),
+    radial-gradient(circle at 78% 72%, rgba(159, 216, 197, 0.1), transparent 20rem);
+}
+
+.intro-screen__card {
+  position: relative;
+  width: min(760px, 100%);
+  max-height: calc(100vh - 2.5rem);
+  padding: clamp(1.5rem, 4vw, 2.6rem);
+  overflow-y: auto;
+  border: 1px solid rgba(244, 220, 205, 0.24);
+  border-radius: 28px;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.1), transparent 60%),
+    linear-gradient(160deg, rgba(247, 236, 228, 0.1), rgba(22, 15, 13, 0.35));
+  box-shadow:
+    0 40px 110px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  text-align: center;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(232, 196, 182, 0.42) transparent;
+}
+
+.intro-screen__card::before,
+.intro-screen__card::after {
+  position: absolute;
+  color: rgba(232, 196, 182, 0.42);
+  font-family: var(--font-display);
+  font-size: 2.4rem;
+  pointer-events: none;
+}
+
+.intro-screen__card::before {
+  top: 0.55rem;
+  left: 1.1rem;
+  content: "❧";
+}
+
+.intro-screen__card::after {
+  right: 1.1rem;
+  bottom: 0.55rem;
+  content: "✦";
+}
+
+.intro-screen__eyebrow {
+  margin: 0 0 0.55rem;
+  color: var(--blush-light);
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+.intro-screen__eyebrow span {
+  color: var(--skin-light);
+}
+
+.intro-screen__title {
+  margin: 0;
+  color: var(--ivory-strong);
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 6vw, 3.4rem);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.05;
+}
+
+.intro-screen__lead {
+  max-width: 34rem;
+  margin: 0.8rem auto 1.5rem;
+  color: var(--muted-strong);
+  font-size: 0.94rem;
+  line-height: 1.6;
+}
+
+.intro-screen__letter {
+  margin-bottom: 1.5rem;
+  text-align: left;
+  animation: intro-card-in 520ms 80ms ease both;
+}
+
+.letter--intro .letter__paper,
+.letter--gift-one .letter__paper {
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 33px,
+      rgba(152, 99, 90, 0.05) 34px,
+      transparent 35px
+    ),
+    linear-gradient(165deg, #fffdf9 0%, #fdf3ec 56%, #f3ddd0 100%);
+  box-shadow:
+    0 20px 44px rgba(66, 38, 29, 0.24),
+    inset 0 0 0 8px rgba(255, 255, 255, 0.5);
+}
+
+.letter--gift-one .letter__paper {
+  border-color: rgba(152, 99, 90, 0.28);
+  background:
+    radial-gradient(circle at 88% 12%, rgba(220, 180, 156, 0.28), transparent 12rem),
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 33px,
+      rgba(152, 99, 90, 0.045) 34px,
+      transparent 35px
+    ),
+    linear-gradient(165deg, #fffdf9 0%, #fdf4ee 52%, #f0d9cd 100%);
+}
+
+.letter--gift-one .letter__salutation {
+  color: #8f5d53;
+}
+
+.letter--gift-one .letter__wax {
+  border-color: rgba(255, 255, 255, 0.5);
+  background: linear-gradient(145deg, #c08174, #8f554c);
+}
+
+.intro-screen__button {
+  min-height: 3.2rem;
+  padding: 0.85rem 1.6rem;
+  background: linear-gradient(135deg, #bd8478, #98635a);
+  box-shadow: 0 12px 28px rgba(152, 99, 90, 0.35);
+  font-weight: 800;
+}
+
+.intro-screen__button span {
+  display: inline-block;
+  margin-left: 0.45rem;
+  transition: transform 180ms ease;
+}
+
+.intro-screen__button:hover span {
+  transform: translateX(4px);
+}
+
+.intro-screen__button:focus-visible {
+  outline: 3px solid var(--skin-light);
+  outline-offset: 4px;
+}
+
+.intro-screen__footnote {
+  margin: 0.9rem 0 0;
+  color: rgba(247, 236, 228, 0.56);
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+}
+
+@keyframes intro-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes intro-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 620px) {
+  .intro-screen {
+    padding: 0.75rem;
+  }
+
+  .intro-screen__card {
+    max-height: calc(100vh - 1.5rem);
+    padding: 1.3rem 0.9rem;
+    border-radius: 20px;
+  }
+
+  .intro-screen__lead {
+    font-size: 0.86rem;
+  }
+
+  .intro-screen__letter {
+    margin-bottom: 1.15rem;
+  }
+
+  .letter--intro .letter__paper,
+  .letter--gift-one .letter__paper {
+    padding: 1.7rem 1.1rem 2.4rem;
+  }
+
+  .intro-screen__button {
+    width: 100%;
+    font-size: 0.83rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-screen:not([hidden]),
+  .intro-screen__letter {
+    animation: none;
+  }
+
+  .intro-screen__button span,
+  .intro-screen__button:hover span {
+    transition: none;
+    transform: none;
+  }
+}

@@ -6,6 +6,7 @@ Una web interactiva con 24 sorpresas de adviento. Cada puerta permanece bloquead
 
 ## Características
 
+- Pantalla de inicio con la carta original: hay que pulsar «Ya leí el mensaje» para poder abrir cualquier puerta (se recuerda por año en `localStorage`).
 - 24 puertas con desbloqueo diario a medianoche (hora local del dispositivo).
 - Los regalos de días pasados se pueden volver a abrir.
 - Cuenta atrás en días, horas, minutos y segundos hasta el siguiente regalo.
@@ -13,7 +14,7 @@ Una web interactiva con 24 sorpresas de adviento. Cada puerta permanece bloquead
 - Día 2: álbum «Caza de colores» en forma de libro abierto (lomo, marcador y dos páginas) con las 14 fotos de la carpeta del escritorio, botón «La gran sorpresa» y un sonido de pedo sintetizado al revelar el `jeje.jpeg`. Tocar una foto la abre en grande y revuelve todos los colores y las fotos entre las dos páginas.
 - Diseño responsive, animaciones suaves, nieve y confeti.
 - Accesible con teclado, etiquetas `aria` y soporte para `prefers-reduced-motion`.
-- El regalo 1 es una carta personal con diseño de papel, cinta y sello.
+- El regalo 1 es una carta nueva («Querida Ale…») con diseño de papel, cinta, sello y firma; la carta original se muestra en la pantalla de inicio.
 - El regalo 3 incluye **LabLira 8-Bit**, un juego de lógica bioquímica jugable dentro del modal.
 - El regalo 4 es un cupón personal para canjear una prenda en Lefties.
 - Lógica de fechas separada y cubierta por tests.
