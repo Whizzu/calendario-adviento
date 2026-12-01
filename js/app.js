@@ -7,54 +7,65 @@ import * as Logic from "./advent-logic.js";
 (function () {
   "use strict";
 
-  const COLOR_HUNT_PHOTOS = [
-    ["rojo", 1],
-    ["verde", 1],
-    ["rojo", 2],
-    ["verde", 2],
-    ["rojo", 3],
-    ["verde", 3],
-    ["rojo", 4],
-    ["verde", 4],
-    ["rojo", 5],
-    ["verde", 5],
-    ["rojo", 6],
-    ["verde", 6],
-    ["rojo", 7],
-    ["verde", 7],
-  ];
+  const COLOR_HUNT_PHOTOS = {
+    rojo: [1, 2, 3, 4, 5, 6, 7],
+    verde: [1, 2, 3, 4, 5, 6, 7],
+  };
+
+  function colorHuntShots(color) {
+    return COLOR_HUNT_PHOTOS[color]
+      .map((number) => {
+        const label = `${color === "rojo" ? "Rojo" : "Verde"} ${String(number).padStart(2, "0")}`;
+
+        return `
+          <figure class="color-hunt__shot color-hunt__shot--${color}">
+            <img src="gifts/dia-2/${color}/${color}-${number}.jpg" alt="${label} de la caza de colores" loading="lazy" />
+            <figcaption>${label}</figcaption>
+          </figure>
+        `;
+      })
+      .join("");
+  }
 
   function colorHuntMarkup() {
-    const shots = COLOR_HUNT_PHOTOS.map(([color, number]) => {
-      const label = `${color === "rojo" ? "Rojo" : "Verde"} ${String(number).padStart(2, "0")}`;
-
-      return `
-        <figure class="color-hunt__shot color-hunt__shot--${color}">
-          <img src="gifts/dia-2/${color}/${color}-${number}.jpg" alt="${label} de la caza de colores" loading="lazy" />
-          <figcaption>${label}</figcaption>
-        </figure>
-      `;
-    }).join("");
-
     return `
-      <section class="color-hunt" aria-labelledby="color-hunt-title">
-        <header class="color-hunt__header">
-          <span class="color-hunt__kicker">Álbum del día · 30 de noviembre</span>
-          <h3 id="color-hunt-title">Caza de colores</h3>
-          <p>Dos paseos, un mismo día: el rojo y el verde se mezclan aquí en un solo álbum.</p>
-          <div class="color-hunt__mix" aria-hidden="true"><i></i><i></i><i></i></div>
-        </header>
+      <section class="storybook" aria-labelledby="color-hunt-title">
+        <div class="storybook__ribbon" aria-hidden="true"></div>
 
-        <div class="color-hunt__grid">${shots}</div>
+        <div class="storybook__book">
+          <div class="storybook__page storybook__page--left">
+            <span class="storybook__chapter">Capítulo 02 · 30 de noviembre</span>
+            <h3 id="color-hunt-title">Caza de colores</h3>
+            <div class="storybook__flourish" aria-hidden="true">✦ &nbsp; ❧ &nbsp; ✦</div>
+            <p class="storybook__intro">Dos paseos, un mismo día. El rojo y el verde se mezclan en las páginas de este álbum.</p>
 
-        <div class="color-hunt__surprise">
-          <button class="color-hunt__button" id="surprise-button" type="button" aria-expanded="false" aria-controls="surprise-photo">
-            La gran sorpresa
-          </button>
-          <figure class="color-hunt__reveal" id="surprise-photo" hidden>
-            <img src="gifts/dia-2/jeje.jpeg" alt="La foto jeje de la caza de colores" />
-            <figcaption>Jeje ✦</figcaption>
-          </figure>
+            <p class="storybook__caption">Primera parte · los tonos rojos</p>
+            <div class="color-hunt__grid color-hunt__grid--rojo">${colorHuntShots("rojo")}</div>
+
+            <div class="storybook__mix" aria-hidden="true">
+              <span>rojo</span><i></i><span>verde</span>
+            </div>
+            <span class="storybook__folio" aria-hidden="true">01</span>
+          </div>
+
+          <div class="storybook__spine" aria-hidden="true"></div>
+
+          <div class="storybook__page storybook__page--right">
+            <p class="storybook__caption">Segunda parte · los tonos verdes</p>
+            <div class="color-hunt__grid color-hunt__grid--verde">${colorHuntShots("verde")}</div>
+
+            <div class="color-hunt__surprise">
+              <p class="storybook__invitation">Y al final del libro...</p>
+              <button class="color-hunt__button" id="surprise-button" type="button" aria-expanded="false" aria-controls="surprise-photo">
+                La gran sorpresa
+              </button>
+              <figure class="color-hunt__reveal" id="surprise-photo" hidden>
+                <img src="gifts/dia-2/jeje.jpeg" alt="La foto jeje de la caza de colores" />
+                <figcaption>Jeje ✦</figcaption>
+              </figure>
+            </div>
+            <span class="storybook__folio" aria-hidden="true">02</span>
+          </div>
         </div>
       </section>
     `;
