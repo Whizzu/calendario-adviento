@@ -16,15 +16,6 @@ import * as Logic from "./advent-logic.js";
 
   let albumOrder = ALBUM_PHOTOS.slice();
 
-  function albumPhotoLabel(photo) {
-    if (photo.color === "jeje") {
-      return "Jeje";
-    }
-
-    const color = photo.color === "rojo" ? "Rojo" : "Verde";
-    return `${color} ${String(photo.number).padStart(2, "0")}`;
-  }
-
   function albumPhotoSrc(photo) {
     if (photo.color === "jeje") {
       return "gifts/dia-2/jeje.jpeg";
@@ -34,14 +25,11 @@ import * as Logic from "./advent-logic.js";
   }
 
   function albumPhotoMarkup(photo, index) {
-    const label = albumPhotoLabel(photo);
-
     return `
       <figure class="color-hunt__shot color-hunt__shot--${photo.color}" style="--tilt: ${ALBUM_TILTS[index % ALBUM_TILTS.length]}deg">
-        <button class="color-hunt__photo" type="button" data-photo="${index}" aria-label="Abrir ${label} y revolver el álbum">
-          <img src="${albumPhotoSrc(photo)}" alt="" loading="lazy" />
+        <button class="color-hunt__photo" type="button" data-photo="${index}" aria-label="Abrir foto y revolver el álbum">
+          <img src="${albumPhotoSrc(photo)}" alt="Foto de la caza de colores" loading="lazy" />
         </button>
-        <figcaption>${label}</figcaption>
       </figure>
     `;
   }
@@ -1035,7 +1023,6 @@ import * as Logic from "./advent-logic.js";
     <button class="color-hunt__lightbox-close" type="button" aria-label="Cerrar foto">×</button>
     <figure class="color-hunt__lightbox-figure">
       <img src="" alt="" />
-      <figcaption></figcaption>
     </figure>
     <p class="color-hunt__lightbox-hint">Toca una foto para seguir revolviendo</p>
   `;
@@ -1048,8 +1035,7 @@ import * as Logic from "./advent-logic.js";
 
     const image = photoLightbox.querySelector("img");
     image.src = albumPhotoSrc(photo);
-    image.alt = `${albumPhotoLabel(photo)} ampliada`;
-    photoLightbox.querySelector("figcaption").textContent = albumPhotoLabel(photo);
+    image.alt = "Foto ampliada de la caza de colores";
     photoLightbox.hidden = false;
     photoLightbox.querySelector("button").focus();
   }
