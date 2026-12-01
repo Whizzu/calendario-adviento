@@ -7,27 +7,87 @@ import * as Logic from "./advent-logic.js";
 (function () {
   "use strict";
 
-  const COLOR_HUNT_PHOTOS = {
-    rojo: [1, 2, 3, 4, 5, 6, 7],
-    verde: [1, 2, 3, 4, 5, 6, 7],
-  };
+  const ALBUM_PHOTOS = [
+    ...[1, 2, 3, 4, 5, 6, 7].map((number) => ({ color: "rojo", number })),
+    ...[1, 2, 3, 4, 5, 6, 7].map((number) => ({ color: "verde", number })),
+  ];
+  const ALBUM_SURPRISE = { color: "jeje", number: 0 };
+  const ALBUM_TILTS = [-2.5, 1.5, -1, 2.5, -1.5, 0.5, 2, -2, 1, -1.5, 2, -0.5, 1.5, -2];
 
-  function colorHuntShots(color) {
-    return COLOR_HUNT_PHOTOS[color]
-      .map((number) => {
-        const label = `${color === "rojo" ? "Rojo" : "Verde"} ${String(number).padStart(2, "0")}`;
+  let albumOrder = ALBUM_PHOTOS.slice();
 
-        return `
-          <figure class="color-hunt__shot color-hunt__shot--${color}">
-            <img src="gifts/dia-2/${color}/${color}-${number}.jpg" alt="${label} de la caza de colores" loading="lazy" />
-            <figcaption>${label}</figcaption>
-          </figure>
-        `;
-      })
-      .join("");
+  function albumPhotoLabel(photo) {
+    if (photo.color === "jeje") {
+      return "Jeje";
+    }
+
+    const color = photo.color === "rojo" ? "Rojo" : "Verde";
+    return `${color} ${String(photo.number).padStart(2, "0")}`;
+  }
+
+  function albumPhotoSrc(photo) {
+    if (photo.color === "jeje") {
+      return "gifts/dia-2/jeje.jpeg";
+    }
+
+    return `gifts/dia-2/${photo.color}/${photo.color}-${photo.number}.jpg`;
+  }
+
+  function albumPhotoMarkup(photo, index) {
+    const label = albumPhotoLabel(photo);
+
+    return `
+      <figure class="color-hunt__shot color-hunt__shot--${photo.color}" style="--tilt: ${ALBUM_TILTS[index % ALBUM_TILTS.length]}deg">
+        <button class="color-hunt__photo" type="button" data-photo="${index}" aria-label="Abrir ${label} y revolver el álbum">
+          <img src="${albumPhotoSrc(photo)}" alt="" loading="lazy" />
+        </button>
+        <figcaption>${label}</figcaption>
+      </figure>
+    `;
+  }
+
+  function albumGridMarkup(photos, offset) {
+    return photos.map((photo, index) => albumPhotoMarkup(photo, offset + index)).join("");
+  }
+
+  function renderAlbumPhotos() {
+    const left = document.querySelector(".color-hunt__grid--rojo");
+    const right = document.querySelector(".color-hunt__grid--verde");
+
+    if (!left || !right) {
+      return;
+    }
+
+    left.innerHTML = albumGridMarkup(albumOrder.slice(0, 7), 0);
+    right.innerHTML = albumGridMarkup(albumOrder.slice(7), 7);
+  }
+
+  function shuffleAlbum() {
+    const before = albumOrder
+      .map((photo) => `${photo.color}-${photo.number}`)
+      .join("|");
+
+    for (let attempt = 0; attempt < 3; attempt += 1) {
+      for (let index = albumOrder.length - 1; index > 0; index -= 1) {
+        const swap = Math.floor(Math.random() * (index + 1));
+        [albumOrder[index], albumOrder[swap]] = [albumOrder[swap], albumOrder[index]];
+      }
+
+      const after = albumOrder
+        .map((photo) => `${photo.color}-${photo.number}`)
+        .join("|");
+
+      if (after !== before) {
+        break;
+      }
+    }
+
+    renderAlbumPhotos();
   }
 
   function colorHuntMarkup() {
+    albumOrder = ALBUM_PHOTOS.slice();
+
     return `
       <section class="storybook" aria-labelledby="color-hunt-title">
         <div class="storybook__ribbon" aria-hidden="true"></div>
@@ -38,9 +98,10 @@ import * as Logic from "./advent-logic.js";
             <h3 id="color-hunt-title">Caza de colores</h3>
             <div class="storybook__flourish" aria-hidden="true">✦ &nbsp; ❧ &nbsp; ✦</div>
             <p class="storybook__intro">Dos paseos, un mismo día. El rojo y el verde se mezclan en las páginas de este álbum.</p>
+            <p class="storybook__hint">Toca una foto para abrirla y revolver todos los colores.</p>
 
-            <p class="storybook__caption">Primera parte · los tonos rojos</p>
-            <div class="color-hunt__grid color-hunt__grid--rojo">${colorHuntShots("rojo")}</div>
+            <p class="storybook__caption">Primera parte · recuerdos</p>
+            <div class="color-hunt__grid color-hunt__grid--rojo">${albumGridMarkup(albumOrder.slice(0, 7), 0)}</div>
 
             <div class="storybook__mix" aria-hidden="true">
               <span>rojo</span><i></i><span>verde</span>
@@ -51,8 +112,8 @@ import * as Logic from "./advent-logic.js";
           <div class="storybook__spine" aria-hidden="true"></div>
 
           <div class="storybook__page storybook__page--right">
-            <p class="storybook__caption">Segunda parte · los tonos verdes</p>
-            <div class="color-hunt__grid color-hunt__grid--verde">${colorHuntShots("verde")}</div>
+            <p class="storybook__caption">Segunda parte · recuerdos</p>
+            <div class="color-hunt__grid color-hunt__grid--verde">${albumGridMarkup(albumOrder.slice(7), 7)}</div>
 
             <div class="color-hunt__surprise">
               <p class="storybook__invitation">Y al final del libro...</p>
@@ -60,7 +121,7 @@ import * as Logic from "./advent-logic.js";
                 La gran sorpresa
               </button>
               <figure class="color-hunt__reveal" id="surprise-photo" hidden>
-                <img src="gifts/dia-2/jeje.jpeg" alt="La foto jeje de la caza de colores" />
+                <img src="gifts/dia-2/jeje.jpeg" alt="La foto jeje de la caza de colores" data-lightbox="jeje" />
                 <figcaption>Jeje ✦</figcaption>
               </figure>
             </div>
@@ -963,7 +1024,84 @@ import * as Logic from "./advent-logic.js";
     }
   }
 
+  const photoLightbox = document.createElement("div");
+  photoLightbox.className = "color-hunt__lightbox";
+  photoLightbox.id = "photo-lightbox";
+  photoLightbox.setAttribute("role", "dialog");
+  photoLightbox.setAttribute("aria-modal", "true");
+  photoLightbox.setAttribute("aria-label", "Foto ampliada");
+  photoLightbox.hidden = true;
+  photoLightbox.innerHTML = `
+    <button class="color-hunt__lightbox-close" type="button" aria-label="Cerrar foto">×</button>
+    <figure class="color-hunt__lightbox-figure">
+      <img src="" alt="" />
+      <figcaption></figcaption>
+    </figure>
+    <p class="color-hunt__lightbox-hint">Toca una foto para seguir revolviendo</p>
+  `;
+  els.giftDialog.append(photoLightbox);
+
+  function openPhotoLightbox(photo) {
+    if (!photo) {
+      return;
+    }
+
+    const image = photoLightbox.querySelector("img");
+    image.src = albumPhotoSrc(photo);
+    image.alt = `${albumPhotoLabel(photo)} ampliada`;
+    photoLightbox.querySelector("figcaption").textContent = albumPhotoLabel(photo);
+    photoLightbox.hidden = false;
+    photoLightbox.querySelector("button").focus();
+  }
+
+  function closePhotoLightbox() {
+    if (photoLightbox.hidden) {
+      return;
+    }
+
+    photoLightbox.hidden = true;
+    const firstPhoto = els.giftHtml.querySelector(".color-hunt__photo");
+
+    if (firstPhoto) {
+      firstPhoto.focus();
+    }
+  }
+
+  photoLightbox.addEventListener("click", (event) => {
+    if (
+      event.target === photoLightbox ||
+      event.target.closest(".color-hunt__lightbox-close")
+    ) {
+      closePhotoLightbox();
+    }
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !photoLightbox.hidden) {
+      event.preventDefault();
+      closePhotoLightbox();
+    }
+  });
+
   els.giftHtml.addEventListener("click", (event) => {
+    const photoButton = event.target.closest(".color-hunt__photo");
+
+    if (photoButton) {
+      const clicked = albumOrder[Number(photoButton.dataset.photo)];
+
+      shuffleAlbum();
+      openPhotoLightbox(clicked);
+      return;
+    }
+
+    const surprisePhoto = event.target.closest("[data-lightbox='jeje']");
+
+    if (surprisePhoto) {
+      shuffleAlbum();
+      openPhotoLightbox(ALBUM_SURPRISE);
+      return;
+    }
+
     const button = event.target.closest(".color-hunt__button");
 
     if (!button) {
@@ -980,6 +1118,7 @@ import * as Logic from "./advent-logic.js";
 
     playFart();
   });
+
 
   els.calendar.addEventListener("click", (event) => {
     const button = event.target.closest(".door");
@@ -1000,9 +1139,17 @@ import * as Logic from "./advent-logic.js";
     }
   });
 
+  els.giftDialog.addEventListener("cancel", (event) => {
+    if (!photoLightbox.hidden) {
+      event.preventDefault();
+      closePhotoLightbox();
+    }
+  });
+
   els.giftDialog.addEventListener("close", () => {
     document.body.classList.remove("modal-open");
     els.giftConfetti.replaceChildren();
+    photoLightbox.hidden = true;
   });
 
   window.addEventListener("storage", (event) => {

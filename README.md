@@ -8,7 +8,7 @@ Una web interactiva con 24 sorpresas de adviento. Cada puerta permanece bloquead
 - Los regalos de días pasados se pueden volver a abrir.
 - Cuenta atrás en días, horas, minutos y segundos hasta el siguiente regalo.
 - Los regalos abiertos se guardan en `localStorage`, por lo que se recuerdan al recargar.
-- Día 2: álbum «Caza de colores» en forma de libro abierto (lomo, marcador y dos páginas) con las 14 fotos de la carpeta del escritorio, botón «La gran sorpresa» y un sonido de pedo sintetizado al revelar el `jeje.jpeg`.
+- Día 2: álbum «Caza de colores» en forma de libro abierto (lomo, marcador y dos páginas) con las 14 fotos de la carpeta del escritorio, botón «La gran sorpresa» y un sonido de pedo sintetizado al revelar el `jeje.jpeg`. Tocar una foto la abre en grande y revuelve todos los colores y las fotos entre las dos páginas.
 - Diseño responsive, animaciones suaves, nieve y confeti.
 - Accesible con teclado, etiquetas `aria` y soporte para `prefers-reduced-motion`.
 - El regalo 1 es una carta personal con diseño de papel, cinta y sello.

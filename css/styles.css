@@ -1143,7 +1143,7 @@ a {
   }
   to {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: none;
   }
 }
 
@@ -3058,5 +3058,109 @@ body::before {
   .color-hunt__reveal {
     animation: none;
     transform: rotate(-2deg);
+  }
+}
+
+/* Fotos pulsables y visor ampliado ---------------------------- */
+
+.storybook__hint {
+  margin: -0.3rem 0 0.8rem;
+  color: #9a6a3a;
+  font-size: 0.56rem;
+  font-style: italic;
+  text-align: center;
+}
+
+.color-hunt__photo {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 1px;
+  background: none;
+  cursor: zoom-in;
+}
+
+.color-hunt__photo:focus-visible {
+  outline: 2px solid #9e3634;
+  outline-offset: 2px;
+}
+
+.color-hunt__lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: none;
+  padding: 2.2rem 1rem 1.4rem;
+  background: rgba(16, 10, 8, 0.88);
+  backdrop-filter: blur(7px);
+  place-items: center;
+  justify-items: center;
+}
+
+.color-hunt__lightbox:not([hidden]) {
+  display: grid;
+  align-content: center;
+}
+
+.color-hunt__lightbox-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 2.4rem;
+  height: 2.4rem;
+  padding: 0;
+  border: 1px solid rgba(248, 234, 199, 0.45);
+  border-radius: 50%;
+  color: #f8eac7;
+  font-size: 1.4rem;
+  line-height: 1;
+  background: rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+}
+
+.color-hunt__lightbox-figure {
+  max-width: min(520px, 100%);
+  margin: 0;
+  text-align: center;
+}
+
+.color-hunt__lightbox-figure img {
+  display: block;
+  max-width: 100%;
+  max-height: calc(100vh - 10rem);
+  object-fit: contain;
+  border: 6px solid #fffdf7;
+  border-radius: 4px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+  transform: rotate(-1.5deg);
+}
+
+.color-hunt__lightbox-figure figcaption {
+  margin-top: 1rem;
+  color: #f8eac7;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-style: italic;
+  letter-spacing: 0.08em;
+}
+
+.color-hunt__lightbox-hint {
+  margin: 0.9rem 0 0;
+  color: rgba(248, 234, 199, 0.65);
+  font-size: 0.58rem;
+  letter-spacing: 0.16em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+@media (max-width: 560px) {
+  .color-hunt__lightbox {
+    padding: 3.5rem 0.9rem 1rem;
+  }
+
+  .color-hunt__lightbox-figure img {
+    max-height: calc(100vh - 12rem);
+    border-width: 4px;
   }
 }
