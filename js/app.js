@@ -65,10 +65,6 @@ import * as Logic from "./advent-logic.js";
           peleándome con el código para que quedara bien).
         </p>
 
-        <p class="letter__paragraph letter__paragraph--tomorrow">
-          Nos vemos mañana en el Día 2.
-        </p>
-
         <div class="letter__signoff">
           <p>Con mucho cariño,</p>
           <p class="letter__signature">
