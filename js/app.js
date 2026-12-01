@@ -7,6 +7,59 @@ import * as Logic from "./advent-logic.js";
 (function () {
   "use strict";
 
+  const COLOR_HUNT_PHOTOS = [
+    ["rojo", 1],
+    ["verde", 1],
+    ["rojo", 2],
+    ["verde", 2],
+    ["rojo", 3],
+    ["verde", 3],
+    ["rojo", 4],
+    ["verde", 4],
+    ["rojo", 5],
+    ["verde", 5],
+    ["rojo", 6],
+    ["verde", 6],
+    ["rojo", 7],
+    ["verde", 7],
+  ];
+
+  function colorHuntMarkup() {
+    const shots = COLOR_HUNT_PHOTOS.map(([color, number]) => {
+      const label = `${color === "rojo" ? "Rojo" : "Verde"} ${String(number).padStart(2, "0")}`;
+
+      return `
+        <figure class="color-hunt__shot color-hunt__shot--${color}">
+          <img src="gifts/dia-2/${color}/${color}-${number}.jpg" alt="${label} de la caza de colores" loading="lazy" />
+          <figcaption>${label}</figcaption>
+        </figure>
+      `;
+    }).join("");
+
+    return `
+      <section class="color-hunt" aria-labelledby="color-hunt-title">
+        <header class="color-hunt__header">
+          <span class="color-hunt__kicker">Álbum del día · 30 de noviembre</span>
+          <h3 id="color-hunt-title">Caza de colores</h3>
+          <p>Dos paseos, un mismo día: el rojo y el verde se mezclan aquí en un solo álbum.</p>
+          <div class="color-hunt__mix" aria-hidden="true"><i></i><i></i><i></i></div>
+        </header>
+
+        <div class="color-hunt__grid">${shots}</div>
+
+        <div class="color-hunt__surprise">
+          <button class="color-hunt__button" id="surprise-button" type="button" aria-expanded="false" aria-controls="surprise-photo">
+            La gran sorpresa
+          </button>
+          <figure class="color-hunt__reveal" id="surprise-photo" hidden>
+            <img src="gifts/dia-2/jeje.jpeg" alt="La foto jeje de la caza de colores" />
+            <figcaption>Jeje ✦</figcaption>
+          </figure>
+        </div>
+      </section>
+    `;
+  }
+
   const GIFTS = [
     {
       icon: "💌",
@@ -81,9 +134,12 @@ import * as Logic from "./advent-logic.js";
       `,
     },
     {
-      icon: "☕",
-      title: "Chocolate a fuego lento",
-      text: "Prepara una taza de chocolate caliente con nata y una pizca de canela. El frío sabe mejor así.",
+      icon: "🎨",
+      title: "Caza de colores",
+      dayLabel: "Álbum 02 · 2 de diciembre",
+      text: "Un álbum con las fotos del día y una gran sorpresa al final.",
+      album: true,
+      html: colorHuntMarkup(),
     },
     {
       icon: "🧪",
@@ -465,14 +521,17 @@ import * as Logic from "./advent-logic.js";
     const card = els.giftDialog.querySelector(".gift-dialog__card");
     const isGame = Boolean(gift.game);
     const isCoupon = Boolean(gift.coupon);
+    const isAlbum = Boolean(gift.album);
 
     card.classList.toggle(
       "gift-dialog__card--letter",
-      Boolean(gift.html) && !isGame && !isCoupon,
+      Boolean(gift.html) && !isGame && !isCoupon && !isAlbum,
     );
+    card.classList.toggle("gift-dialog__card--album", isAlbum);
     card.classList.toggle("gift-dialog__card--game", isGame);
     card.classList.toggle("gift-dialog__card--coupon", isCoupon);
     els.giftDialog.classList.toggle("gift-dialog--game", isGame);
+    els.giftDialog.classList.toggle("gift-dialog--album", isAlbum);
     els.giftHtml.innerHTML = gift.html || "";
 
     markOpened(day);
@@ -814,6 +873,102 @@ import * as Logic from "./advent-logic.js";
 
     els.seaTurtles.replaceChildren(fragment);
   }
+
+  let audioContext;
+
+  function playFart() {
+    const AudioEngine = window.AudioContext || window.webkitAudioContext;
+
+    if (!AudioEngine) {
+      return;
+    }
+
+    try {
+      audioContext = audioContext || new AudioEngine();
+
+      if (audioContext.state === "suspended") {
+        audioContext.resume();
+      }
+
+      const start = audioContext.currentTime;
+      const duration = 0.85;
+      const sampleRate = audioContext.sampleRate;
+      const buffer = audioContext.createBuffer(
+        1,
+        Math.floor(sampleRate * duration),
+        sampleRate,
+      );
+      const samples = buffer.getChannelData(0);
+
+      for (let index = 0; index < samples.length; index += 1) {
+        samples[index] = Math.random() * 2 - 1;
+      }
+
+      const noise = audioContext.createBufferSource();
+      noise.buffer = buffer;
+
+      const filter = audioContext.createBiquadFilter();
+      filter.type = "lowpass";
+      filter.Q.value = 6;
+      filter.frequency.setValueAtTime(1200, start);
+      filter.frequency.exponentialRampToValueAtTime(170, start + duration);
+
+      const volume = audioContext.createGain();
+      volume.gain.setValueAtTime(0.0001, start);
+      volume.gain.exponentialRampToValueAtTime(0.28, start + 0.04);
+      volume.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+
+      const flutter = audioContext.createOscillator();
+      flutter.type = "sine";
+      flutter.frequency.value = 19;
+      const flutterDepth = audioContext.createGain();
+      flutterDepth.gain.value = 0.13;
+
+      const rumble = audioContext.createOscillator();
+      rumble.type = "sine";
+      rumble.frequency.setValueAtTime(105, start);
+      rumble.frequency.exponentialRampToValueAtTime(55, start + duration);
+      const rumbleVolume = audioContext.createGain();
+      rumbleVolume.gain.setValueAtTime(0.0001, start);
+      rumbleVolume.gain.exponentialRampToValueAtTime(0.07, start + 0.05);
+      rumbleVolume.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+
+      flutter.connect(flutterDepth);
+      flutterDepth.connect(volume.gain);
+      noise.connect(filter);
+      filter.connect(volume);
+      volume.connect(audioContext.destination);
+      rumble.connect(rumbleVolume);
+      rumbleVolume.connect(audioContext.destination);
+
+      noise.start(start);
+      flutter.start(start);
+      rumble.start(start);
+      noise.stop(start + duration);
+      flutter.stop(start + duration);
+      rumble.stop(start + duration);
+    } catch {
+      // Si el navegador bloquea el audio, la foto sigue apareciendo.
+    }
+  }
+
+  els.giftHtml.addEventListener("click", (event) => {
+    const button = event.target.closest(".color-hunt__button");
+
+    if (!button) {
+      return;
+    }
+
+    const photo = document.getElementById("surprise-photo");
+
+    if (photo && photo.hidden) {
+      photo.hidden = false;
+      button.setAttribute("aria-expanded", "true");
+      button.textContent = "Otra vez jeje";
+    }
+
+    playFart();
+  });
 
   els.calendar.addEventListener("click", (event) => {
     const button = event.target.closest(".door");
