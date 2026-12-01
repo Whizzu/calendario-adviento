@@ -37,7 +37,10 @@ const securityHeaders = {
   ].join("; "),
 };
 
+const base = process.env.VITE_BASE || "/";
+
 export default defineConfig({
+  base,
   server: {
     https,
     host: "localhost",

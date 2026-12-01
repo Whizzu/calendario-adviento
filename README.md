@@ -2,6 +2,8 @@
 
 Una web interactiva con 24 sorpresas de adviento. Cada puerta permanece bloqueada hasta su día de diciembre y una cuenta atrás indica cuánto falta para el siguiente regalo.
 
+**Web publicada:** [https://whizzu.github.io/calendario-adviento/](https://whizzu.github.io/calendario-adviento/)
+
 ## Características
 
 - 24 puertas con desbloqueo diario a medianoche (hora local del dispositivo).
