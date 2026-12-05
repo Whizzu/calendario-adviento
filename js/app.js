@@ -321,9 +321,81 @@ import * as Logic from "./advent-logic.js";
       `,
     },
     {
-      icon: "✉️",
-      title: "Una carta a mano",
-      text: "Escribe unas líneas a alguien que echas de menos. No hace falta que sea largo; solo que sea sincero.",
+      icon: "✨",
+      title: "Si pudieras verte como yo te veo",
+      dayLabel: "Poema 05 · 5 de diciembre",
+      text: "Un poema para Ale, para que recuerdes lo hermosa que eres.",
+      html: `
+        <article class="poem" aria-label="Poema para Ale">
+          <div class="poem__paper">
+            <span class="poem__glow" aria-hidden="true"></span>
+            <p class="poem__eyebrow">Para Ale.</p>
+            <div class="poem__rule" aria-hidden="true"><span>✦</span></div>
+
+            <div class="poem__body">
+              <p class="poem__stanza">
+                <span>Si pudieras verte por un instante</span>
+                <span>a través de mis ojos,</span>
+                <span>entenderías por qué hay tanta belleza</span>
+                <span>en algo tan sencillo como mirarte.</span>
+              </p>
+
+              <p class="poem__stanza">
+                <span>Me perdería en tus ojos color ámbar,</span>
+                <span>en esa mirada que parece decir tanto</span>
+                <span>sin necesidad de pronunciar palabra,</span>
+                <span>en esos pequeños detalles</span>
+                <span>que hacen imposible no admirarte.</span>
+              </p>
+
+              <p class="poem__stanza">
+                <span>Y qué decir de tus labios,</span>
+                <span>que parecen dibujados con delicadeza,</span>
+                <span>con esa sonrisa que, sin proponérselo,</span>
+                <span>puede convertir cualquier momento</span>
+                <span>en uno digno de recordar.</span>
+              </p>
+
+              <p class="poem__stanza">
+                <span>Tus pecas parecen pequeñas estrellas</span>
+                <span>que encontraron su lugar en tu rostro,</span>
+                <span>y tu cabello, cayendo con tanta naturalidad,</span>
+                <span>enmarca una belleza que no necesita adornos.</span>
+              </p>
+
+              <p class="poem__stanza">
+                <span>Pero hay algo que va más allá de tus ojos,</span>
+                <span>de tus labios y de tu sonrisa;</span>
+                <span>es esa manera tan tuya de ser,</span>
+                <span>esa esencia que hace que tu belleza</span>
+                <span>no se quede solamente en lo que se mira.</span>
+              </p>
+
+              <p class="poem__stanza">
+                <span>Porque eres bonita en las fotografías,</span>
+                <span>pero hay algo todavía más bonito</span>
+                <span>en la persona que existe detrás de ellas.</span>
+              </p>
+
+              <p class="poem__stanza">
+                <span>Y si alguna vez dudas de lo hermosa que eres,</span>
+                <span>quisiera que recordaras estas palabras:</span>
+                <span>hay personas que llaman la atención por su belleza,</span>
+                <span>pero tú tienes esa clase de belleza</span>
+                <span>que deja recuerdos incluso después de mirar.</span>
+              </p>
+
+              <p class="poem__stanza poem__stanza--closing">
+                <span>Y entre tantas cosas bonitas que tiene la vida,</span>
+                <span>qué suerte la mía haber coincidido contigo.</span>
+              </p>
+            </div>
+
+            <div class="poem__rule poem__rule--end" aria-hidden="true"><span>♥</span></div>
+            <p class="poem__signature">Con cariño, Inge</p>
+          </div>
+        </article>
+      `,
     },
     {
       icon: "🎬",

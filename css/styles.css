@@ -3377,6 +3377,136 @@ body.intro-locked {
   }
 }
 
+/* Poema del regalo 5 --------------------------------------------- */
+
+.poem {
+  position: relative;
+}
+
+.poem__paper {
+  position: relative;
+  overflow: hidden;
+  padding: 2.2rem 2rem 2rem;
+  border: 1px solid rgba(152, 99, 90, 0.18);
+  border-radius: 6px;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(232, 196, 182, 0.35), transparent 60%),
+    radial-gradient(circle at 80% 20%, rgba(255, 244, 214, 0.55), transparent 18rem),
+    radial-gradient(circle at 15% 85%, rgba(220, 180, 156, 0.2), transparent 16rem),
+    linear-gradient(180deg, #fffaf6 0%, #fbf1ea 45%, #f6e6da 100%);
+  box-shadow:
+    0 18px 40px rgba(92, 58, 45, 0.16),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.7),
+    inset 0 0 80px rgba(255, 247, 240, 0.5);
+  text-align: center;
+}
+
+.poem__glow {
+  position: absolute;
+  top: -60px;
+  left: 50%;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(226, 176, 120, 0.28) 0%, rgba(232, 196, 182, 0.1) 35%, transparent 70%);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.poem__eyebrow {
+  position: relative;
+  margin: 0 0 0.4rem;
+  color: #a06a5f;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-style: italic;
+  letter-spacing: 0.02em;
+}
+
+.poem__rule {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin: 0.2rem auto 1.5rem;
+  max-width: 16rem;
+  color: #c89a8a;
+}
+
+.poem__rule::before,
+.poem__rule::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #d8b8aa);
+}
+
+.poem__rule::after {
+  background: linear-gradient(90deg, #d8b8aa, transparent);
+}
+
+.poem__rule span {
+  font-size: 0.85rem;
+  line-height: 1;
+}
+
+.poem__rule--end {
+  margin: 1.6rem auto 0.7rem;
+  max-width: 12rem;
+}
+
+.poem__body {
+  position: relative;
+}
+
+.poem__stanza {
+  margin: 0 0 1.25rem;
+  color: #5a3d35;
+  font-family: "Caveat", "DM Serif Display", Georgia, serif;
+  font-size: clamp(1.25rem, 3.2vw, 1.55rem);
+  line-height: 1.55;
+}
+
+.poem__stanza span {
+  display: block;
+}
+
+.poem__stanza--closing {
+  margin-bottom: 0;
+  color: #7a4e43;
+  font-size: clamp(1.32rem, 3.4vw, 1.65rem);
+}
+
+.poem__stanza--closing span:last-child {
+  margin-top: 0.15rem;
+  font-weight: 600;
+}
+
+.poem__signature {
+  margin: 0;
+  color: #98635a;
+  font-family: "Caveat", Georgia, serif;
+  font-size: 1.45rem;
+}
+
+@media (max-width: 620px) {
+  .poem__paper {
+    padding: 1.8rem 1rem 1.6rem;
+  }
+
+  .poem__stanza {
+    font-size: 1.22rem;
+    line-height: 1.5;
+  }
+
+  .poem__stanza span {
+    display: inline;
+  }
+
+  .poem__stanza span::after {
+    content: " ";
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .intro-screen:not([hidden]),
   .intro-screen__letter {
