@@ -392,7 +392,7 @@ import * as Logic from "./advent-logic.js";
             </div>
 
             <div class="poem__rule poem__rule--end" aria-hidden="true"><span>♥</span></div>
-            <p class="poem__signature">Con cariño, Inge</p>
+            <p class="poem__signature">Ramón Zuñiga</p>
           </div>
         </article>
       `,
