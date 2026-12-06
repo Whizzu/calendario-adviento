@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#1a1a2e" />
+  <title>Salva a las tortugas · Día 7</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="rotate-overlay" class="rotate-overlay hidden">
+    <div class="rotate-card">
+      <div class="rotate-icon">🔄</div>
+      <h2>Gira tu teléfono</h2>
+      <p>Este juego se juega en horizontal.</p>
+      <p>Vuelve a colocarlo en posición paisaje para seguir salvando tortugas.</p>
+    </div>
+  </div>
+
+  <div id="game-ui" class="game-ui hidden">
+    <div class="hud">
+      <div class="hud__item">
+        <span class="hud__label">Basura</span>
+        <span id="hud-trash" class="hud__value">0</span>
+      </div>
+      <div class="hud__item">
+        <span class="hud__label">Tortugas</span>
+        <span id="hud-turtles" class="hud__value">0</span>
+      </div>
+    </div>
+    <div id="controls" class="controls">
+      <button class="ctrl ctrl--dir ctrl--left" id="btn-left">←</button>
+      <button class="ctrl ctrl--dir ctrl--right" id="btn-right">→</button>
+      <button class="ctrl ctrl--action ctrl--jump" id="btn-jump">Salto</button>
+      <button class="ctrl ctrl--action ctrl--pick" id="btn-pick">Recoger</button>
+    </div>
+    <canvas id="game" width="960" height="540"></canvas>
+  </div>
+
+  <div id="game-over" class="modal hidden">
+    <div class="modal__card">
+      <h2>¡Playa limpia! 🐢</h2>
+      <p>Recogiste <strong id="final-trash">0</strong> piezas de basura y salvaste <strong id="final-turtles">0</strong> tortugas.</p>
+      <button class="button" id="btn-restart">Jugar de nuevo</button>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

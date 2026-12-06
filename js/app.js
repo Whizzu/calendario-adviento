@@ -447,9 +447,21 @@ import * as Logic from "./advent-logic.js";
       `,
     },
     {
-      icon: "🧣",
-      title: "Un abrazo de lana",
-      text: "Busca tu bufanda favorita y sal a dar un paseo corto. Respira el aire frío y vuelve con las mejillas rosadas.",
+      icon: "🐢",
+      title: "Salva a las tortugas",
+      dayLabel: "Juego 07 · 7 de diciembre",
+      text: "Limpia playas y manglares para salvar a las tortugas marinas.",
+      game: true,
+      html: `
+        <div class="game-embed">
+          <iframe
+            class="game-embed__frame"
+            src="games/tortugas/index.html"
+            title="Salva a las tortugas · Día 7"
+            loading="lazy"
+          ></iframe>
+        </div>
+      `,
     },
     {
       icon: "🌟",
