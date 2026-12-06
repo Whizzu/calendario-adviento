@@ -29,18 +29,29 @@
   const btnPick = document.getElementById("btn-pick");
 
   // -----------------------------------------------------------
+  // Estado
+  // -----------------------------------------------------------
+  let groundY = 0;
+  let camX = 0;
+  const worldW = 800;
+  let scoreTrash = 0;
+  let scoreTurtles = 0;
+  let gameActive = false;
+  let animId = null;
+  let lastTime = 0;
+
+  // -----------------------------------------------------------
   // Orientación: forzamos horizontal
   // -----------------------------------------------------------
   function checkOrientation() {
     const landscape = window.innerWidth > window.innerHeight;
     rotateOverlay.classList.toggle("hidden", landscape);
     gameUI.classList.toggle("hidden", !landscape);
-    if (landscape) gameLoop();
+    if (landscape && !gameActive) startGame();
   }
 
   window.addEventListener("orientationchange", checkOrientation);
   window.addEventListener("resize", checkOrientation);
-  checkOrientation();
 
   // -----------------------------------------------------------
   // Entrada
@@ -116,7 +127,7 @@
 
   function fillPx(x, y, w, h, color) {
     ctx.fillStyle = color;
-    ctx.fillRect(x * scale, y * scale, w * scale, h * scale);
+    ctx.fillRect(x, y, w, h);
   }
 
   function drawPlayer(px, py, dir, frame, jumping) {
@@ -226,7 +237,7 @@
     trash = [];
     particles = [];
 
-    const W = gw;
+    const W = worldW;
     groundY = gh - 24;
 
     // Playa de arena
@@ -294,13 +305,6 @@
     player.frame = 0;
   }
 
-  let groundY = 0;
-  let scoreTrash = 0;
-  let scoreTurtles = 0;
-  let gameActive = false;
-  let animId = null;
-  let lastTime = 0;
-
   // -----------------------------------------------------------
   // Física del jugador
   // -----------------------------------------------------------
@@ -347,10 +351,15 @@
 
     // Límites del mundo
     if (player.x < 0) player.x = 0;
-    if (player.x + player.w > gw) player.x = gw - player.w;
+    if (player.x + player.w > worldW) player.x = worldW - player.w;
     if (player.y > gh + 40) {
       resetPlayer();
     }
+
+    // Cámara
+    camX = player.x - gw / 2 + player.w / 2;
+    if (camX < 0) camX = 0;
+    if (camX > worldW - gw) camX = worldW - gw;
 
     if (Math.abs(player.vx) > 0.1 && player.grounded) {
       player.frame += 0.25;
@@ -361,9 +370,10 @@
   // Interacciones: recoger basura y salvar tortugas
   // -----------------------------------------------------------
   function updateInteractions() {
-    // Recoger basura
+    // Recoger basura (pulsando Recoger)
     for (const t of trash) {
-      if (!t.collected && rectIntersect(player, t)) {
+      const near = { x: t.x - 6, y: t.y - 6, w: t.w + 12, h: t.h + 12 };
+      if (!t.collected && rectIntersect(player, near) && input.pick) {
         t.collected = true;
         scoreTrash += 1;
         hudTrash.textContent = scoreTrash;
@@ -371,10 +381,9 @@
       }
     }
 
-    // Salvar tortugas: cerca de una tortuga y con basura recogida (o simplemente tocar)
+    // Salvar tortugas: al tocar una tortuga (si ya recogiste basura)
     for (const t of turtles) {
       if (!t.saved && rectIntersect(player, t)) {
-        // Necesita haber recogido al menos 1 basura para "salvar"
         if (scoreTrash > 0) {
           t.saved = true;
           scoreTurtles += 1;
@@ -413,12 +422,12 @@
   // -----------------------------------------------------------
   function drawWorld() {
     // Cielo
-    fillPx(0, 0, gw, gh / 2, colors.sky);
+    fillPx(0, 0, worldW, gh / 2, colors.sky);
     // Agua de fondo (donde no hay plataformas)
-    fillPx(0, gh / 2, gw, gh / 2, colors.water);
+    fillPx(0, gh / 2, worldW, gh / 2, colors.water);
 
     // Líneas del horizonte y playa
-    fillPx(0, gh / 2 - 1, gw, 1, colors.sandDark);
+    fillPx(0, gh / 2 - 1, worldW, 1, colors.sandDark);
 
     // Dibujar plataformas
     for (const p of platforms) {
@@ -454,6 +463,7 @@
     // Guardar y escalar para pixel-art
     ctx.save();
     ctx.scale(scale, scale);
+    ctx.translate(-Math.round(camX), 0);
     drawWorld();
     ctx.restore();
   }
@@ -504,7 +514,5 @@
   });
 
   // Iniciar si ya está en horizontal al cargar
-  if (window.innerWidth > window.innerHeight) {
-    setTimeout(startGame, 100);
-  }
+  checkOrientation();
 })();
