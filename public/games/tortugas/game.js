@@ -227,7 +227,7 @@
     particles = [];
 
     const W = gw;
-    const groundY = gh - 24;
+    groundY = gh - 24;
 
     // Playa de arena
     platforms.push({ x: 0, y: groundY, w: 60, h: 24, kind: "sand" });
@@ -274,7 +274,7 @@
   // -----------------------------------------------------------
   const player = {
     x: 30,
-    y: groundY - 40,
+    y: 0,
     w: 10,
     h: 16,
     vx: 0,
@@ -294,6 +294,7 @@
     player.frame = 0;
   }
 
+  let groundY = 0;
   let scoreTrash = 0;
   let scoreTurtles = 0;
   let gameActive = false;
