@@ -398,9 +398,53 @@ import * as Logic from "./advent-logic.js";
       `,
     },
     {
-      icon: "🎬",
-      title: "Noche de cine",
-      text: "Elige una película navideña, apaga la luz y prepara mantas. Palomitas obligatorias.",
+      icon: "🎟️",
+      title: "Entrada al cine",
+      dayLabel: "Cupón 06 · 6 de diciembre",
+      text: "Una entrada para ir a ver la nueva película de Los Juegos del Hambre.",
+      coupon: true,
+      html: `
+        <article class="coupon" aria-labelledby="coupon-title">
+          <div class="coupon__stub" aria-hidden="true">
+            <span class="coupon__stub-text">CUPÓN · DÍA 06</span>
+            <span class="coupon__stub-heart">♥</span>
+          </div>
+
+          <div class="coupon__main">
+            <p class="coupon__eyebrow">Un regalo para cobrar en la vida real</p>
+            <p class="coupon__brand">juegos del hambre</p>
+
+            <h3 class="coupon__headline" id="coupon-title">
+              Una entrada <span>al cine</span>
+            </h3>
+
+            <p class="coupon__description">
+              Vamos a ver la nueva película de Los Juegos del Hambre juntos.
+              Palomitas, refresco y la entrada van por mi cuenta.
+            </p>
+
+            <dl class="coupon__terms">
+              <div>
+                <dt>Para</dt>
+                <dd>Ale</dd>
+              </div>
+              <div>
+                <dt>De</dt>
+                <dd>Ramón</dd>
+              </div>
+              <div>
+                <dt>Caduca</dt>
+                <dd>Nunca</dd>
+              </div>
+            </dl>
+
+            <p class="coupon__code">ALE · HAMBRE · 06</p>
+            <p class="coupon__note">Válido para una (1) entrada. Preséntame este cupón y es tuyo.</p>
+          </div>
+
+          <span class="coupon__stamp" aria-hidden="true">¡canjéalo!</span>
+        </article>
+      `,
     },
     {
       icon: "🧣",
