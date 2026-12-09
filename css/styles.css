@@ -3507,6 +3507,200 @@ body.intro-locked {
   }
 }
 
+/* Libro / historia del regalo 9 ---------------------------------- */
+
+.gift-dialog__card--book {
+  padding: 2rem 1.6rem 1.7rem;
+  text-align: left;
+}
+
+.gift-dialog__card--book .gift-dialog__seal,
+.gift-dialog__card--book .gift-dialog__text {
+  display: none;
+}
+
+.gift-dialog__card--book .gift-dialog__day {
+  margin-bottom: 0.35rem;
+  text-align: center;
+}
+
+.gift-dialog__card--book h2 {
+  margin: 0 0 1.1rem;
+  text-align: center;
+  font-size: clamp(1.6rem, 4vw, 2.1rem);
+}
+
+.gift-dialog__card--book .gift-dialog__footer {
+  margin-top: 1.2rem;
+  text-align: center;
+}
+
+.story-book {
+  color: #3f2a22;
+}
+
+.story-book__cover {
+  position: relative;
+  margin: 0 0 1.2rem;
+  padding: 1.8rem 1.4rem 1.5rem;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(210, 180, 120, 0.22), transparent 60%),
+    linear-gradient(180deg, #2f3f5f 0%, #24324e 55%, #1d2942 100%);
+  color: #efe2c4;
+  border: 1px solid #b89a62;
+  border-radius: 6px;
+  box-shadow:
+    0 10px 24px rgba(34, 24, 18, 0.22),
+    inset 0 0 0 2px rgba(184, 154, 98, 0.25),
+    inset 0 0 0 8px rgba(184, 154, 98, 0.06);
+}
+
+.story-book__cover::before,
+.story-book__cover::after {
+  content: "";
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(225, 198, 132, 0.65), transparent);
+}
+.story-book__cover::before { top: 14px; }
+.story-book__cover::after { bottom: 14px; }
+
+.story-book__eyebrow {
+  margin: 0 0 0.5rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #e6d2a0;
+}
+
+.story-book__ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  margin: 0.2rem auto 0.9rem;
+  max-width: 18rem;
+  color: #e1c684;
+}
+.story-book__ornament--bottom { margin: 1rem auto 0; }
+.story-book__ornament-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(225, 198, 132, 0.8));
+}
+.story-book__ornament-line:last-child {
+  background: linear-gradient(90deg, rgba(225, 198, 132, 0.8), transparent);
+}
+.story-book__ornament-star { font-size: 0.9rem; line-height: 1; }
+
+.story-book__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 5vw, 2.8rem);
+  line-height: 1.1;
+  color: #f6ecd4;
+  font-weight: 400;
+}
+
+.story-book__subtitle {
+  margin: 0.75rem 0 0;
+  font-size: 0.95rem;
+  font-style: italic;
+  color: #dccb9e;
+  letter-spacing: 0.01em;
+}
+
+.story-book__page {
+  position: relative;
+  padding: 1.8rem 1.6rem 1.6rem;
+  background:
+    linear-gradient(90deg, rgba(120, 80, 50, 0.06), transparent 4%, transparent 96%, rgba(120, 80, 50, 0.06)),
+    linear-gradient(180deg, #fbf5e8 0%, #f5ecd8 100%);
+  border: 1px solid rgba(140, 108, 76, 0.28);
+  border-radius: 4px;
+  box-shadow: 0 8px 18px rgba(72, 46, 32, 0.1), inset 0 0 0 1px rgba(255, 252, 244, 0.8);
+}
+
+.story-book__page p {
+  margin: 0 0 1rem;
+  font-size: 1rem;
+  line-height: 1.85;
+  color: #4a352a;
+  text-align: justify;
+  hyphens: auto;
+}
+
+.story-book__dropcap { margin-top: 0; }
+.story-book__dropcap-letter {
+  float: left;
+  font-family: var(--font-display);
+  font-size: 3.6rem;
+  line-height: 0.82;
+  margin: 0.18rem 0.45rem 0 0;
+  color: #7a4a2f;
+}
+
+.story-book__dialogue {
+  padding-left: 1rem;
+  color: #5a3b2f;
+  font-style: italic;
+}
+
+.story-book__dialogue--final {
+  color: #6a3f2c;
+  font-size: 1.05rem;
+}
+
+.story-book__divider {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin: 1.3rem auto;
+  max-width: 14rem;
+  color: #b08a63;
+}
+.story-book__divider span:not(.story-book__divider-diamond) {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #c7a67a);
+}
+.story-book__divider span:last-child:not(.story-book__divider-diamond) {
+  background: linear-gradient(90deg, #c7a67a, transparent);
+}
+.story-book__divider-diamond { font-size: 0.6rem; line-height: 1; }
+
+.story-book__end {
+  margin: 1.4rem 0 0 !important;
+  text-align: center !important;
+  color: #8a6445;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  letter-spacing: 0.08em;
+}
+
+@media (max-width: 640px) {
+  .gift-dialog__card--book {
+    padding: 1.5rem 0.9rem 1.2rem;
+  }
+  .story-book__cover {
+    padding: 1.5rem 1rem 1.2rem;
+  }
+  .story-book__page {
+    padding: 1.3rem 1rem 1.2rem;
+  }
+  .story-book__page p {
+    font-size: 0.96rem;
+    line-height: 1.75;
+    text-align: left;
+  }
+  .story-book__dropcap-letter {
+    font-size: 3rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .intro-screen:not([hidden]),
   .intro-screen__letter {

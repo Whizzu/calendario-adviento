@@ -513,9 +513,68 @@ import * as Logic from "./advent-logic.js";
       `,
     },
     {
-      icon: "📚",
-      title: "Un cuento junto al fuego",
-      text: "Rescata un cuento de Navidad y léelo en voz alta. Si no tienes chimenea, una manta y una lámpara bastan.",
+      icon: "📖",
+      title: "La estrella y el escudero",
+      dayLabel: "Historia 09 · 9 de diciembre",
+      text: "Una historia alternativa escrita para ti.",
+      book: true,
+      html: `
+        <article class="story-book" aria-label="Historia alternativa: La estrella y el escudero">
+          <div class="story-book__cover">
+            <p class="story-book__eyebrow">Historia alternativa</p>
+            <div class="story-book__ornament" aria-hidden="true">
+              <span class="story-book__ornament-line"></span>
+              <span class="story-book__ornament-star">✦</span>
+              <span class="story-book__ornament-line"></span>
+            </div>
+            <h3 class="story-book__title">La estrella y el escudero</h3>
+            <p class="story-book__subtitle">Una crónica del reino de la Costa de Occidente</p>
+            <div class="story-book__ornament story-book__ornament--bottom" aria-hidden="true">
+              <span class="story-book__ornament-line"></span>
+              <span class="story-book__ornament-star">❦</span>
+              <span class="story-book__ornament-line"></span>
+            </div>
+          </div>
+
+          <div class="story-book__page">
+            <p class="story-book__dropcap">
+              <span class="story-book__dropcap-letter">E</span>n el año de Nuestro Señor de 1427, en el reino de la Costa de Occidente, Xitlalitl y Ramón se conocieron cuando ambos tenían dieciséis años. Ella era hija de un noble de linaje antiguo, criado en las tierras altas; él, escudero al servicio del conde de Mazatlán. Se encontraron por primera vez en el scriptorium del castillo, durante las lecciones de latín y de la Crónica de las Estrellas que el prior impartía a los jóvenes de la corte.
+            </p>
+
+            <p>Ramón llegó tarde, como era su costumbre, y ocupó el banco más cercano a la ventana. Xitlalitl, sentada en silencio, copiaba un manuscrito iluminado. Al terminar la lección, el prior los emparejó para transcribir un pasaje sobre las constelaciones. Ramón, que apenas sabía distinguir el norte del sur en el cielo, se acercó a ella.</p>
+
+            <p class="story-book__dialogue">—¿Podríais explicarme qué significa ese nombre que lleváis? —preguntó con la voz baja.</p>
+
+            <p>Xitlalitl alzó la vista. Sus ojos eran oscuros y serenos.</p>
+
+            <p class="story-book__dialogue">—Significa “estrella”. Si deseáis aprender a leer el cielo, os lo mostraré en el patio, después de las vísperas.</p>
+
+            <div class="story-book__divider" aria-hidden="true">
+              <span></span><span class="story-book__divider-diamond">◆</span><span></span>
+            </div>
+
+            <p>Durante dos años se vieron casi cada día. Ramón aprendió a reconocer las estrellas; Xitlalitl aprendió que el joven escudero, detrás de su aparente descuido, memorizaba cada verso que ella recitaba. Nunca confesaron lo que sentían. Solo prolongaban las lecciones, intercambiaban pergaminos con notas escritas al margen y se encontraban en el huerto cuando la campana marcaba el silencio.</p>
+
+            <p>A los dieciocho años, la guerra los separó. El conde ordenó a Ramón partir con la hueste hacia las fronteras del norte. Xitlalitl fue enviada al castillo de su tío, al otro lado de la sierra, para ser presentada en sociedad y, según se decía, para considerar un matrimonio conveniente. El último mensaje que se enviaron fue una carta breve de ella, sellada con cera, en la que solo escribió: <em>“Que las estrellas os guíen.”</em> Ramón respondió con una sola línea: <em>“Volveré a buscarlas.”</em></p>
+
+            <div class="story-book__divider" aria-hidden="true">
+              <span></span><span class="story-book__divider-diamond">◆</span><span></span>
+            </div>
+
+            <p>Dos años después, a los veinte, Ramón regresó al castillo principal para el torneo de primavera. Había crecido; llevaba la armadura de un caballero recién armado. Mientras esperaba su turno en el patio de armas, vio a una joven de espaldas, vestida con un manto azul, que contemplaba el cielo desde la galería. Reconoció el modo en que inclinaba la cabeza, como si escuchara un canto que solo ella podía oír.</p>
+
+            <p>Se acercó sin anunciar su nombre.</p>
+
+            <p class="story-book__dialogue">—¿Aún recordáis el camino de las estrellas? —preguntó.</p>
+
+            <p>Xitlalitl se volvió. Por un instante no habló. Luego, con la misma serenidad de antaño, respondió:</p>
+
+            <p class="story-book__dialogue story-book__dialogue--final">—Sí. Y también recuerdo a quien me las enseñó a mirar.</p>
+
+            <p class="story-book__end" aria-hidden="true">✦ &nbsp; Fin &nbsp; ✦</p>
+          </div>
+        </article>
+      `,
     },
     {
       icon: "🧸",
@@ -869,16 +928,19 @@ import * as Logic from "./advent-logic.js";
     const isGame = Boolean(gift.game);
     const isCoupon = Boolean(gift.coupon);
     const isAlbum = Boolean(gift.album);
+    const isBook = Boolean(gift.book);
 
     card.classList.toggle(
       "gift-dialog__card--letter",
-      Boolean(gift.html) && !isGame && !isCoupon && !isAlbum,
+      Boolean(gift.html) && !isGame && !isCoupon && !isAlbum && !isBook,
     );
     card.classList.toggle("gift-dialog__card--album", isAlbum);
     card.classList.toggle("gift-dialog__card--game", isGame);
     card.classList.toggle("gift-dialog__card--coupon", isCoupon);
+    card.classList.toggle("gift-dialog__card--book", isBook);
     els.giftDialog.classList.toggle("gift-dialog--game", isGame);
     els.giftDialog.classList.toggle("gift-dialog--album", isAlbum);
+    els.giftDialog.classList.toggle("gift-dialog--book", isBook);
     els.giftHtml.innerHTML = gift.html || "";
 
     markOpened(day);
