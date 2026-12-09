@@ -464,9 +464,53 @@ import * as Logic from "./advent-logic.js";
       `,
     },
     {
-      icon: "🌟",
-      title: "La estrella del árbol",
-      text: "Haz una estrella de papel para el árbol o para la ventana. Que se vea desde lejos.",
+      icon: "🎟️",
+      title: "Hacemos lo que quieras por un día",
+      dayLabel: "Cupón 08 · 8 de diciembre",
+      text: "Un día entero para hacer lo que tú quieras. Tú eliges el plan.",
+      coupon: true,
+      html: `
+        <article class="coupon" aria-labelledby="coupon-title-8">
+          <div class="coupon__stub" aria-hidden="true">
+            <span class="coupon__stub-text">CUPÓN · DÍA 08</span>
+            <span class="coupon__stub-heart">♥</span>
+          </div>
+
+          <div class="coupon__main">
+            <p class="coupon__eyebrow">Un regalo para cobrar en la vida real</p>
+            <p class="coupon__brand">vale especial</p>
+
+            <h3 class="coupon__headline" id="coupon-title-8">
+              Hacemos lo que <span>quieras</span>
+            </h3>
+
+            <p class="coupon__description">
+              Hoy mandas tú. Elegimos el plan, el lugar y el ritmo que más te apetezca,
+              y lo hacemos juntos durante un día entero.
+            </p>
+
+            <dl class="coupon__terms">
+              <div>
+                <dt>Para</dt>
+                <dd>Ale</dd>
+              </div>
+              <div>
+                <dt>De</dt>
+                <dd>Ramón</dd>
+              </div>
+              <div>
+                <dt>Caduca</dt>
+                <dd>Nunca</dd>
+              </div>
+            </dl>
+
+            <p class="coupon__code">ALE · TU DÍA · 08</p>
+            <p class="coupon__note">Válido por un (1) día completo. Preséntame este cupón y es tuyo.</p>
+          </div>
+
+          <span class="coupon__stamp" aria-hidden="true">¡canjéalo!</span>
+        </article>
+      `,
     },
     {
       icon: "📚",
