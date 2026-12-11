@@ -587,8 +587,8 @@ import * as Logic from "./advent-logic.js";
       dayLabel: "Álbum 11 · 11 de diciembre",
       text: "Un cuaderno con 32 fotos nuestras. Pasa las páginas.",
       html: `
-        <p style="text-align:center; margin: 1.1rem 0 0.4rem;">
-          <a class="gift-link-btn" href="https://github.com/Whizzu/demasiado-nuestras" target="_blank" rel="noopener noreferrer">Ver el libro en GitHub ↗</a>
+        <p style="text-align:center; margin: 1.2rem 0 0.4rem;">
+          <a class="gift-link-btn" href="https://whizzu.github.io/demasiado-nuestras/" target="_blank" rel="noopener noreferrer">Demasiado nuestras</a>
         </p>
       `,
     },
