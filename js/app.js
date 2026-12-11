@@ -593,9 +593,66 @@ import * as Logic from "./advent-logic.js";
       `,
     },
     {
-      icon: "🍊",
-      title: "Naranja con clavo",
-      text: "Haz una naranja aromática clavando clavos de olor. Es un adorno sencillo que huele a tradición.",
+      icon: "🌊",
+      title: "Cuando el mar está quieto",
+      dayLabel: "Poema 10 · 10 de diciembre",
+      text: "Un poema para Ale, entre el mar, la arena y una tortuga que vuelve a casa.",
+      html: `
+        <article class="poem" aria-label="Poema para Ale">
+          <div class="poem__paper">
+            <span class="poem__glow" aria-hidden="true"></span>
+            <p class="poem__eyebrow">Para Ale.</p>
+            <div class="poem__rule" aria-hidden="true"><span>✦</span></div>
+
+            <div class="poem__body">
+              <p class="poem__stanza">
+                <span>Ale, el mar llega despacio a la orilla</span>
+                <span>y deja en la arena un saludo que parece tuyo,</span>
+                <span>porque hay algo en tu calma que se parece</span>
+                <span>a la forma en que las olas regresan siempre.</span>
+              </p>
+
+              <p class="poem__stanza">
+                <span>Más allá, donde el agua es más clara,</span>
+                <span>una tortuga avanza con esa paciencia</span>
+                <span>que tú también tienes cuando algo te importa,</span>
+                <span>sin prisa, pero sin perder el camino.</span>
+              </p>
+
+              <p class="poem__stanza">
+                <span>La arena guarda huellas que el viento borra,</span>
+                <span>igual que se borran los días apurados,</span>
+                <span>pero quedan las conchas que brillan al sol</span>
+                <span>y el recuerdo de tu risa cerca del agua.</span>
+              </p>
+
+              <p class="poem__stanza">
+                <span>El cielo se tiñe de colores suaves</span>
+                <span>cuando el día decide descansar,</span>
+                <span>y yo imagino que en algún lugar</span>
+                <span>tú también miras ese mismo horizonte.</span>
+              </p>
+
+              <p class="poem__stanza">
+                <span>Hay paz en el rumor constante de las olas</span>
+                <span>y en saber que, en alguna playa lejana o cercana,</span>
+                <span>una tortuga vuelve a casa con la misma certeza</span>
+                <span>con la que yo pienso en ti cuando el mar está quieto.</span>
+              </p>
+
+              <p class="poem__stanza">
+                <span>Porque hay lugares que no piden nada,</span>
+                <span>solo que uno se quede un rato en silencio</span>
+                <span>y deje que el mar, la arena y el sol</span>
+                <span>le recuerden lo sencillo y hermoso que puede ser</span>
+                <span>compartir un mismo cielo contigo.</span>
+              </p>
+            </div>
+
+            <p class="poem__sign">Ramón Zuñiga</p>
+          </div>
+        </article>
+      `,
     },
     {
       icon: "🎨",
