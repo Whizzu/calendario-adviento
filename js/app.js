@@ -577,22 +577,6 @@ import * as Logic from "./advent-logic.js";
       `,
     },
     {
-      icon: "🧸",
-      title: "Un detalle para alguien",
-      text: "Piensa en una persona a la que puedas alegrar el día con algo pequeño: una nota, un café o una llamada.",
-    },
-    {
-      icon: "📸",
-      title: "Demasiado nuestras",
-      dayLabel: "Álbum 11 · 11 de diciembre",
-      text: "Un cuaderno con 32 fotos nuestras. Pasa las páginas.",
-      html: `
-        <p style="text-align:center; margin: 1.2rem 0 0.4rem;">
-          <a class="gift-link-btn" href="https://whizzu.github.io/demasiado-nuestras/" target="_blank" rel="noopener noreferrer">Demasiado nuestras</a>
-        </p>
-      `,
-    },
-    {
       icon: "🌊",
       title: "Cuando el mar está quieto",
       dayLabel: "Poema 10 · 10 de diciembre",
@@ -653,6 +637,22 @@ import * as Logic from "./advent-logic.js";
           </div>
         </article>
       `,
+    },
+    {
+      icon: "📸",
+      title: "Demasiado nuestras",
+      dayLabel: "Álbum 11 · 11 de diciembre",
+      text: "Un cuaderno con 32 fotos nuestras. Pasa las páginas.",
+      html: `
+        <p style="text-align:center; margin: 1.2rem 0 0.4rem;">
+          <a class="gift-link-btn" href="https://whizzu.github.io/demasiado-nuestras/" target="_blank" rel="noopener noreferrer">Demasiado nuestras</a>
+        </p>
+      `,
+    },
+    {
+      icon: "🧸",
+      title: "Un detalle para alguien",
+      text: "Piensa en una persona a la que puedas alegrar el día con algo pequeño: una nota, un café o una llamada.",
     },
     {
       icon: "🎨",
