@@ -586,19 +586,10 @@ import * as Logic from "./advent-logic.js";
       title: "Demasiado nuestras",
       dayLabel: "Álbum 11 · 11 de diciembre",
       text: "Un cuaderno con 32 fotos nuestras. Pasa las páginas.",
-      game: true,
       html: `
-        <p style="text-align:center; margin: 0 0 0.9rem;">
-          <a class="gift-link-btn" href="https://whizzu.github.io/demasiado-nuestras/" target="_blank" rel="noopener noreferrer">Abrir el libro ↗</a>
+        <p style="text-align:center; margin: 1.1rem 0 0.4rem;">
+          <a class="gift-link-btn" href="https://github.com/Whizzu/demasiado-nuestras" target="_blank" rel="noopener noreferrer">Ver el libro en GitHub ↗</a>
         </p>
-        <div class="game-embed">
-          <iframe
-            class="game-embed__frame"
-            src="games/demasiado-nuestras/index.html"
-            title="Demasiado nuestras · Día 11"
-            loading="lazy"
-          ></iframe>
-        </div>
       `,
     },
     {
