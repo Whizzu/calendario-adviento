@@ -3713,3 +3713,26 @@ body.intro-locked {
     transform: none;
   }
 }
+
+.gift-link-btn {
+  display: inline-block;
+  padding: 0.65rem 1.1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(247, 236, 228, 0.28);
+  background: rgba(247, 236, 228, 0.08);
+  color: #f7ece4;
+  font: inherit;
+  font-size: 0.95rem;
+  text-decoration: none;
+  letter-spacing: 0.01em;
+  transition: background-color 180ms ease, transform 180ms ease, border-color 180ms ease;
+}
+.gift-link-btn:hover {
+  background: rgba(247, 236, 228, 0.16);
+  border-color: rgba(247, 236, 228, 0.45);
+  transform: translateY(-1px);
+}
+.gift-link-btn:focus-visible {
+  outline: 2px solid rgba(232, 183, 200, 0.85);
+  outline-offset: 3px;
+}

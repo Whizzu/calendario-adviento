@@ -588,6 +588,9 @@ import * as Logic from "./advent-logic.js";
       text: "Un cuaderno con 32 fotos nuestras. Pasa las páginas.",
       game: true,
       html: `
+        <p style="text-align:center; margin: 0 0 0.9rem;">
+          <a class="gift-link-btn" href="https://whizzu.github.io/demasiado-nuestras/" target="_blank" rel="noopener noreferrer">Abrir el libro ↗</a>
+        </p>
         <div class="game-embed">
           <iframe
             class="game-embed__frame"
