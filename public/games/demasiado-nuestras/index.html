@@ -1,0 +1,600 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demasiado nuestras</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:opsz,wght,SOFT@9..144,600..700,100&display=swap" rel="stylesheet">
+<style>
+:root {
+  --tinta: #4a3b5c;
+  --papel: #fffdf9;
+  --mesa: #e6dff3;
+  --rosa: #f9d3dd;
+  --lila: #ddd2f4;
+  --cielo: #d0e8f6;
+  --menta: #d3eedf;
+  --mantequilla: #fcefbd;
+  --durazno: #ffddc8;
+  --titulos: "Fraunces", Georgia, serif;
+  --mano: "Caveat", "Segoe Print", "Bradley Hand", cursive;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  grid-template-columns: 100%;
+  background: radial-gradient(120% 90% at 50% 0%, #f4effb, var(--mesa));
+  color: var(--tinta);
+  font-family: system-ui, sans-serif;
+}
+
+/* ---------- Libro ---------- */
+#escenario {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  perspective: 2600px;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: pointer;
+}
+
+/* Proporción A5: 148 x 210 mm */
+#libro {
+  --alto: min(calc(100vh - 110px), calc(47vw * 1.4189));
+  position: relative;
+  height: var(--alto);
+  width: calc(var(--alto) * 1.4096);
+  transition: transform .8s ease;
+}
+#libro.simple {
+  --alto: min(calc(100vh - 130px), calc(92vw * 1.4189));
+  width: calc(var(--alto) * .7048);
+}
+@supports (height: 100dvh) {
+  #libro { --alto: min(calc(100dvh - 110px), calc(47vw * 1.4189)); }
+  #libro.simple { --alto: min(calc(100dvh - 130px), calc(92vw * 1.4189)); }
+}
+#libro.cerrado { transform: translateX(-25%); }
+#libro.final { transform: translateX(25%); }
+
+.hoja {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 50%;
+  height: 100%;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  transition: transform .8s cubic-bezier(.35, .1, .2, 1);
+}
+.simple .hoja { left: 0; width: 100%; }
+.hoja.pasada { transform: rotateY(-180deg); }
+.hoja.lejos { visibility: hidden; }
+.sin-animacion, .sin-animacion .hoja { transition: none !important; }
+
+.pagina {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  container-type: size;
+  background: var(--fondo, var(--papel));
+  border-radius: 2px 12px 12px 2px;
+  box-shadow: 0 10px 28px rgba(74, 59, 92, .18);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.pagina.reverso { transform: rotateY(180deg); border-radius: 12px 2px 2px 12px; }
+/* sombra del lomo */
+.pagina::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(74, 59, 92, .15), transparent 8%);
+}
+.pagina.reverso::after { background: linear-gradient(270deg, rgba(74, 59, 92, .15), transparent 8%); }
+
+/* ---------- Páginas de foto ---------- */
+/* Dentro de la página todo se mide en cqw/cqh: se ve igual en pantalla y en PDF */
+.foto::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, rgba(74, 59, 92, .17) .4cqw, transparent .5cqw);
+  background-size: 6cqw 6cqw;
+  background-position: center;
+}
+.lienzo {
+  position: absolute;
+  inset: 0 0 5cqh 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+figure {
+  --ar: .75;
+  --ancho: min(80cqw, calc(70cqh * var(--ar)));
+  position: relative;
+  flex: none;
+  margin: 0;
+  width: calc(var(--ancho) + 5cqw);
+  padding: 2.5cqw 2.5cqw 0;
+  background: #fff;
+  box-shadow: 0 2cqw 5cqw rgba(74, 59, 92, .2);
+  transform: rotate(var(--giro));
+}
+.ventana {
+  width: var(--ancho);
+  aspect-ratio: var(--ar);
+  background: var(--fondo);
+  position: relative;
+}
+.ventana::before,
+.ventana::after {
+  content: "";
+  position: absolute;
+  width: 10cqw;
+  height: 10cqw;
+  z-index: 2;
+  pointer-events: none;
+}
+.ventana::before {
+  top: 0;
+  right: 0;
+  background: linear-gradient(225deg, rgba(255, 250, 242, 0.96) 0%, rgba(236, 224, 204, 0.92) 46%, rgba(74, 59, 92, 0.08) 47%, transparent 49%);
+}
+.ventana::after {
+  bottom: 0;
+  left: 0;
+  background: linear-gradient(45deg, rgba(255, 250, 242, 0.96) 0%, rgba(236, 224, 204, 0.92) 46%, rgba(74, 59, 92, 0.08) 47%, transparent 49%);
+}
+.ventana img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.hueco {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2cqw;
+  text-align: center;
+  border: .5cqw dashed rgba(74, 59, 92, .3);
+  font-family: var(--mano);
+  font-size: 5.5cqw;
+}
+.hueco b { font: 650 22cqw/1 var(--titulos); opacity: .35; }
+
+figcaption {
+  min-height: 15cqw;
+  padding: 2cqw 1cqw 2.5cqw;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  font-family: var(--mano);
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+}
+.texto { font-size: 6.4cqw; font-weight: 700; }
+.fecha { font-size: 4.6cqw; opacity: .7; }
+/* sin texto: queda un renglón para escribir a mano */
+.texto:empty {
+  width: 70%;
+  height: 5cqw;
+  margin: 0 auto;
+  border-bottom: .5cqw dotted #c5b6dd;
+}
+.fecha:empty { display: none; }
+
+.cinta {
+  position: absolute;
+  z-index: 1;
+  top: -3.5cqw;
+  left: calc(50% - 14cqw);
+  width: 28cqw;
+  height: 7.5cqw;
+  opacity: .9;
+  transform: rotate(var(--giro-cinta));
+  background: repeating-linear-gradient(45deg,
+    var(--cinta) 0 2cqw,
+    color-mix(in srgb, var(--cinta) 55%, white) 2cqw 4cqw);
+  clip-path: polygon(0 0, 100% 0, 96% 25%, 100% 50%, 96% 75%, 100% 100%, 0 100%, 4% 75%, 0 50%, 4% 25%);
+}
+.numero {
+  position: absolute;
+  bottom: 3cqw;
+  right: 7cqw;
+  font: 700 6cqw var(--mano);
+  opacity: .65;
+}
+.reverso .numero { right: auto; left: 7cqw; }
+
+/* ---------- Portada ---------- */
+.portada { background: linear-gradient(165deg, #fbd0dc 0%, #ddd0f5 55%, #cbe6f6 100%); }
+.pila { position: absolute; top: 8cqh; left: 0; right: 0; height: 48cqh; }
+.polaroid {
+  position: absolute;
+  top: 3cqh;
+  left: 27cqw;
+  width: 46cqw;
+  height: 56cqw;
+  padding: 2.5cqw 2.5cqw 10cqw;
+  background: #fff;
+  box-shadow: 0 2cqw 5cqw rgba(74, 59, 92, .22);
+}
+.polaroid::before {
+  content: "";
+  display: block;
+  height: 100%;
+  background: linear-gradient(160deg, var(--a), var(--b));
+}
+.polaroid:nth-child(1) { --a: #fcefbd; --b: #ffd3bd; transform: translateX(-13cqw) rotate(-13deg); }
+.polaroid:nth-child(2) { --a: #d3eedf; --b: #bfe0f5; transform: translateX(13cqw) rotate(11deg); }
+.polaroid:nth-child(3) { --a: #ffd9cc; --b: #f6bfd2; transform: translateY(3cqh) rotate(-2deg); }
+.polaroid:nth-child(3)::after {
+  content: "solo nuestras ♡";
+  position: absolute;
+  bottom: 1.5cqw;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font: 700 6cqw var(--mano);
+}
+.pegatina {
+  position: absolute;
+  right: 8cqw;
+  top: 0;
+  width: 24cqw;
+  height: 24cqw;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--mantequilla);
+  border: 1.2cqw solid #fff;
+  box-shadow: 0 1.5cqw 3cqw rgba(74, 59, 92, .25);
+  transform: rotate(12deg);
+  font: 700 6cqw/.9 var(--mano);
+}
+.pegatina b { font-size: 9cqw; }
+.titulos {
+  position: absolute;
+  left: 7cqw;
+  right: 7cqw;
+  bottom: 8cqh;
+  text-align: center;
+}
+h1 {
+  margin: 0 0 3cqh;
+  font: 650 15cqw/.98 var(--titulos);
+  letter-spacing: -.01em;
+  text-wrap: balance;
+}
+.titulos p { margin: 0; font: 700 8cqw/1.1 var(--mano); }
+.titulos .firma { margin-top: 2cqh; font-size: 5.5cqw; opacity: .75; }
+
+/* ---------- Contraportada ---------- */
+.contra { background: linear-gradient(200deg, #d3eedf, #fcefbd 55%, #ffddc8); }
+.contra .titulos { bottom: auto; top: 36cqh; }
+.contra h1 { font-size: 12cqw; }
+.corazon { display: block; margin-top: 8cqh; font-size: 12cqw; color: #d98ba4; }
+
+/* ---------- Controles ---------- */
+.controles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px;
+}
+button {
+  font: 600 14px system-ui, sans-serif;
+  color: var(--tinta);
+  background: var(--papel);
+  border: 1.5px solid #c9bbe4;
+  border-radius: 999px;
+  padding: 9px 16px;
+  cursor: pointer;
+}
+button:hover { background: var(--rosa); }
+button:focus-visible { outline: 3px solid var(--tinta); outline-offset: 2px; }
+button:disabled { opacity: .4; cursor: default; background: var(--papel); }
+#contador { min-width: 9.5em; text-align: center; font: 700 21px var(--mano); }
+
+@media (max-width: 480px) {
+  .controles { gap: 8px; }
+  #contador { order: -1; flex-basis: 100%; }
+  button { padding: 9px 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #libro, .hoja { transition: none !important; }
+}
+
+/* ---------- Imprimir / guardar PDF: una página por hoja ---------- */
+@page { size: 148mm 210mm; margin: 0; }
+@media print {
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { display: block; min-height: 0; background: none; }
+  .controles { display: none; }
+  #escenario, #libro, .hoja { display: contents; }
+  .hoja.lejos { visibility: visible; }
+  .pagina, .pagina.reverso {
+    position: relative;
+    width: 148mm;
+    height: 209.6mm;
+    transform: none;
+    border-radius: 0;
+    box-shadow: none;
+    backface-visibility: visible;
+    -webkit-backface-visibility: visible;
+    break-after: page;
+  }
+  .pagina.contra { break-after: auto; }
+  .pagina::after { display: none; }
+  .reverso .numero { left: auto; right: 7cqw; }
+}
+</style>
+</head>
+<body>
+
+<main id="escenario">
+  <div id="libro"></div>
+</main>
+
+<nav class="controles" aria-label="Pasar páginas">
+  <button id="anterior" type="button">Anterior</button>
+  <span id="contador" aria-live="polite"></span>
+  <button id="siguiente" type="button">Siguiente</button>
+  <button id="pdf" type="button">Guardar como PDF</button>
+</nav>
+
+<script>
+/* =========================================================
+   EDITA AQUÍ
+   ========================================================= */
+const CONFIG = {
+  titulo: "Demasiado nuestras",
+  subtitulo: "32 fotos que no subimos",
+  firma: "",                       // ej. "Ana y Leo, 2026"
+  finTitulo: "Fin… por ahora",
+  finTexto: "estas se quedan entre nosotros",
+  carpeta: "fotos"                 // fotos/01.jpg ... fotos/32.jpg
+};
+
+// Una línea por página. Opcional: archivo: "playa.jpg"
+const FOTOS = [
+  { texto: "Estrellas", fecha: "" },  // 01
+  { texto: "Lokura", fecha: "" },  // 02
+  { texto: "Señor de rancho", fecha: "" },  // 03
+  { texto: "Bechitooo", fecha: "" },  // 04
+  { texto: "Dame la manou", fecha: "" },  // 05
+  { texto: "Juzgona", fecha: "" },  // 06
+  { texto: "Divinos", fecha: "" },  // 07
+  { texto: "Golfas", fecha: "" },  // 08
+  { texto: "Pq tengo cara de pendejo?", fecha: "" },  // 09
+  { texto: "Chones fuera", fecha: "" },  // 10
+  { texto: "La única decente", fecha: "" },  // 11
+  { texto: "El arte del ano", fecha: "" },  // 12
+  { texto: "JAJAJAAJJAAJ LOCAAAA", fecha: "" },  // 13
+  { texto: "Popodrilo a la vista", fecha: "" },  // 14
+  { texto: "Bechitooo 2", fecha: "" },  // 15
+  { texto: "Perritas kawaii", fecha: "" },  // 16
+  { texto: "JAJAAJAJAJAJJAJAJAJAJAJA", fecha: "" },  // 17
+  { texto: "JAJAJAJAJAJA Lupillo Rivera", fecha: "" },  // 18
+  { texto: "Bleh", fecha: "" },  // 19
+  { texto: "Sobaquito", fecha: "" },  // 20
+  { texto: "Gatitas kawaii", fecha: "" },  // 21
+  { texto: "¡Acumula y gana mas!", fecha: "" },  // 22
+  { texto: "Donde hubo fuego...", fecha: "" },  // 23
+  { texto: "Desesperación", fecha: "" },  // 24
+  { texto: "Sushishotas", fecha: "" },  // 25
+  { texto: "Lo más cerca que estuve de lograrlo", fecha: "" },  // 26
+  { texto: "Juzgona 2", fecha: "" },  // 27
+  { texto: "WOW", fecha: "" },  // 28
+  { texto: "Patas", fecha: "" },  // 29
+  { texto: "JAJAJAJAJAJAJJAJAJAA", fecha: "" },  // 30
+  { texto: "Perra golosa", fecha: "" },  // 31
+  { texto: "JAJAJAJAJAJAJAJAJAJAJAJAJA", fecha: "" }  // 32
+];
+
+/* =========================================================
+   Funcionamiento (no hace falta tocarlo)
+   ========================================================= */
+// [color de fondo, color de la cinta]
+const PASTELES = [
+  ["#f9d3dd", "#b9a5e3"],
+  ["#ddd2f4", "#f2a9bd"],
+  ["#d0e8f6", "#f3d66b"],
+  ["#d3eedf", "#f5b08c"],
+  ["#fcefbd", "#8fcfb0"],
+  ["#ffddc8", "#92c5e8"]
+];
+const GIROS = [-1.6, 1.3, -0.8, 1.8, -1.2, 0.9, -1.9];
+const EXTENSIONES = ["jpg", "jpeg", "png", "webp", "JPG", "JPEG", "PNG"];
+
+const $ = (selector) => document.querySelector(selector);
+const libro = $("#libro");
+
+function crear(etiqueta, clase, texto) {
+  const nodo = document.createElement(etiqueta);
+  if (clase) nodo.className = clase;
+  if (texto) nodo.textContent = texto;
+  return nodo;
+}
+
+function cargarImagen(figura, ventana, dato, numero) {
+  const nombre = String(numero).padStart(2, "0");
+  const archivos = dato.archivo ? [dato.archivo] : EXTENSIONES.map((e) => `${nombre}.${e}`);
+
+  const hueco = crear("div", "hueco");
+  hueco.append(crear("b", "", nombre), crear("span", "", `${CONFIG.carpeta}/${archivos[0]}`));
+  ventana.append(hueco);
+
+  let intento = 0;
+  const img = new Image();
+  img.alt = dato.texto || `Foto ${numero}`;
+  img.draggable = false;
+  img.onload = () => {
+    // el marco toma la forma de la foto: nunca se recorta
+    figura.style.setProperty("--ar", img.naturalWidth / img.naturalHeight);
+    ventana.replaceChildren(img);
+  };
+  img.onerror = () => {
+    intento += 1;
+    if (intento < archivos.length) img.src = `${CONFIG.carpeta}/${archivos[intento]}`;
+  };
+  img.src = `${CONFIG.carpeta}/${archivos[0]}`;
+}
+
+function paginaFoto(dato, i) {
+  const [fondo, cinta] = PASTELES[i % PASTELES.length];
+  const pagina = crear("section", "pagina foto");
+  pagina.style.setProperty("--fondo", fondo);
+  pagina.style.setProperty("--cinta", cinta);
+  pagina.style.setProperty("--giro", `${GIROS[i % GIROS.length]}deg`);
+  pagina.style.setProperty("--giro-cinta", `${-GIROS[(i + 3) % GIROS.length] * 2.5}deg`);
+
+  const lienzo = crear("div", "lienzo");
+  const figura = crear("figure");
+  const ventana = crear("div", "ventana");
+  const pie = crear("figcaption");
+  pie.append(crear("span", "texto", dato.texto), crear("span", "fecha", dato.fecha));
+  figura.append(crear("span", "cinta"), ventana, pie);
+  lienzo.append(figura);
+  pagina.append(lienzo, crear("span", "numero", String(i + 1)));
+
+  cargarImagen(figura, ventana, dato, i + 1);
+  return pagina;
+}
+
+function paginaPortada() {
+  const pagina = crear("section", "pagina portada");
+  const pila = crear("div", "pila");
+  pila.setAttribute("aria-hidden", "true");
+  const pegatina = crear("div", "pegatina");
+  pegatina.append(crear("b", "", "♡ 0"), crear("span", "", "likes"));
+  pila.append(crear("div", "polaroid"), crear("div", "polaroid"), crear("div", "polaroid"), pegatina);
+
+  const titulos = crear("div", "titulos");
+  titulos.append(crear("h1", "", CONFIG.titulo), crear("p", "", CONFIG.subtitulo));
+  if (CONFIG.firma) titulos.append(crear("p", "firma", CONFIG.firma));
+  pagina.append(pila, titulos);
+  return pagina;
+}
+
+function paginaFinal() {
+  const pagina = crear("section", "pagina contra");
+  const titulos = crear("div", "titulos");
+  titulos.append(
+    crear("h1", "", CONFIG.finTitulo),
+    crear("p", "", CONFIG.finTexto),
+    crear("span", "corazon", "♡")
+  );
+  pagina.append(titulos);
+  return pagina;
+}
+
+document.title = CONFIG.titulo;
+const PAGINAS = [paginaPortada(), ...FOTOS.map(paginaFoto), paginaFinal()];
+
+// Pantallas anchas: dos páginas abiertas. Celular: una sola.
+const pantallaAncha = window.matchMedia("(min-width: 700px) and (min-aspect-ratio: 1/1)");
+let hojas = [];
+let simple = false;
+let pasadas = 0;   // hojas que ya se voltearon
+let actual = 0;    // primera página a la vista (0 = portada)
+
+function montar() {
+  simple = !pantallaAncha.matches;
+  const porHoja = simple ? 1 : 2;
+  libro.classList.add("sin-animacion");
+  libro.classList.toggle("simple", simple);
+  libro.replaceChildren();
+  hojas = [];
+
+  for (let i = 0; i < PAGINAS.length; i += porHoja) {
+    const hoja = crear("div", "hoja");
+    PAGINAS.slice(i, i + porHoja).forEach((pagina, cara) => {
+      pagina.classList.toggle("reverso", cara === 1);
+      hoja.append(pagina);
+    });
+    libro.append(hoja);
+    hojas.push(hoja);
+  }
+
+  ir(simple ? actual : Math.ceil(actual / 2), false);
+  requestAnimationFrame(() => requestAnimationFrame(() => libro.classList.remove("sin-animacion")));
+}
+
+function ir(destino, animar = true) {
+  const maximo = simple ? hojas.length - 1 : hojas.length;
+  pasadas = Math.max(0, Math.min(destino, maximo));
+
+  hojas.forEach((hoja, i) => {
+    const pasada = i < pasadas;
+    const cambia = pasada !== hoja.classList.contains("pasada");
+    const altura = pasada ? i + 1 : hojas.length - i;
+    clearTimeout(hoja.espera);
+    hoja.classList.toggle("pasada", pasada);
+    hoja.classList.toggle("lejos", i < pasadas - 2 || i > pasadas + 1);
+    // la hoja que se está volteando va por encima de las demás
+    hoja.style.zIndex = cambia && animar ? 100 + altura : altura;
+    if (cambia && animar) hoja.espera = setTimeout(() => { hoja.style.zIndex = altura; }, 820);
+  });
+
+  libro.classList.toggle("cerrado", !simple && pasadas === 0);
+  libro.classList.toggle("final", !simple && pasadas === maximo);
+  actual = simple ? pasadas : Math.max(0, pasadas * 2 - 1);
+
+  const total = FOTOS.length;
+  let etiqueta = `Foto ${actual} de ${total}`;
+  if (actual === 0) etiqueta = "Portada";
+  else if (actual > total) etiqueta = "Contraportada";
+  else if (!simple && actual < total) etiqueta = `Fotos ${actual} y ${actual + 1}`;
+  $("#contador").textContent = etiqueta;
+  $("#anterior").disabled = pasadas === 0;
+  $("#siguiente").disabled = pasadas === maximo;
+}
+
+$("#anterior").onclick = () => ir(pasadas - 1);
+$("#siguiente").onclick = () => ir(pasadas + 1);
+$("#pdf").onclick = () => window.print();
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "ArrowRight" || e.key === "PageDown") ir(pasadas + 1);
+  if (e.key === "ArrowLeft" || e.key === "PageUp") ir(pasadas - 1);
+  if (e.key === "Home") ir(0, false);
+  if (e.key === "End") ir(hojas.length, false);
+});
+
+// Deslizar con el dedo o tocar un lado de la página
+let inicioX = null;
+$("#escenario").addEventListener("pointerdown", (e) => { inicioX = e.clientX; });
+$("#escenario").addEventListener("pointercancel", () => { inicioX = null; });
+$("#escenario").addEventListener("pointerup", (e) => {
+  if (inicioX === null) return;
+  const recorrido = e.clientX - inicioX;
+  inicioX = null;
+  if (Math.abs(recorrido) > 40) return ir(pasadas + (recorrido < 0 ? 1 : -1));
+  const atras = pasadas > 0 && e.clientX < window.innerWidth / 2;
+  ir(pasadas + (atras ? -1 : 1));
+});
+
+pantallaAncha.addEventListener("change", montar);
+montar();
+</script>
+</body>
+</html>
+
+

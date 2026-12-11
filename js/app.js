@@ -582,9 +582,21 @@ import * as Logic from "./advent-logic.js";
       text: "Piensa en una persona a la que puedas alegrar el día con algo pequeño: una nota, un café o una llamada.",
     },
     {
-      icon: "🫖",
-      title: "Té de invierno",
-      text: "Prepara una infusión con canela, jengibre y un poco de miel. Deja que la casa huela a fiesta.",
+      icon: "📸",
+      title: "Demasiado nuestras",
+      dayLabel: "Álbum 11 · 11 de diciembre",
+      text: "Un cuaderno con 32 fotos nuestras. Pasa las páginas.",
+      game: true,
+      html: `
+        <div class="game-embed">
+          <iframe
+            class="game-embed__frame"
+            src="games/demasiado-nuestras/index.html"
+            title="Demasiado nuestras · Día 11"
+            loading="lazy"
+          ></iframe>
+        </div>
+      `,
     },
     {
       icon: "🍊",
